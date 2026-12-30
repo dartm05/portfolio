@@ -175,12 +175,10 @@ body {
   from {
     opacity: 0;
     transform: translateY(28px) scale(0.98);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 @keyframes contour-draw {

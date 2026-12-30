@@ -6,15 +6,18 @@ import { useEffect, useRef } from "react";
 export function ExperienceConduit() {
   const svg = useRef<SVGSVGElement>(null);
   const vein = useRef<SVGPathElement>(null);
+  const glow = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const el = svg.current;
     const path = vein.current;
+    const halo = glow.current;
     const host = el?.parentElement;
-    if (!el || !path || !host) return;
+    if (!el || !path || !halo || !host) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       path.style.strokeDashoffset = "0";
+      halo.style.strokeDashoffset = "0";
       return;
     }
 
@@ -24,6 +27,7 @@ export function ExperienceConduit() {
       const rect = host.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rect.top) / rect.height));
       path.style.strokeDashoffset = String(1 - p);
+      halo.style.strokeDashoffset = String(1 - p);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -50,6 +54,18 @@ export function ExperienceConduit() {
     >
       <path d={d} stroke="#523F2D" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
       <path
+        ref={glow}
+        d={d}
+        pathLength="1"
+        stroke="#EA862B"
+        strokeOpacity="0.25"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeDasharray="1"
+        strokeDashoffset="1"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
         ref={vein}
         d={d}
         pathLength="1"
@@ -59,7 +75,6 @@ export function ExperienceConduit() {
         strokeDasharray="1"
         strokeDashoffset="1"
         vectorEffect="non-scaling-stroke"
-        style={{ filter: "drop-shadow(0 0 6px rgba(234,134,43,0.8))" }}
       />
     </svg>
   );

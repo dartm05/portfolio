@@ -21,7 +21,7 @@ export function Header({ name, lang, locales, labels }: Props) {
   const { pulseMode, togglePulseMode } = useDune();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-outline bg-surface/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-outline bg-surface/95">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 md:px-gutter-lg md:py-gutter-md">
         <a
           href="#inicio"

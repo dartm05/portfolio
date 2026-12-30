@@ -32,7 +32,7 @@ export function BottomNav({
   return (
     <nav
       aria-label={label}
-      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-outline bg-surface-low/95 px-2 py-2 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-outline bg-surface-low/95 px-2 py-2 md:hidden"
     >
       {links.map((link, i) => {
         const Icon = ICONS[i % ICONS.length];

@@ -17,7 +17,7 @@ export function ParallaxDunes() {
       frame = 0;
       for (const item of items) {
         const speed = Number(item.dataset.parallaxSpeed);
-        item.style.transform = `translateY(${window.scrollY * speed}px)`;
+        item.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0)`;
       }
     };
     const onScroll = () => {
@@ -37,6 +37,7 @@ export function ParallaxDunes() {
       aria-hidden="true"
     >
       <svg
+        style={{ willChange: "transform" }}
         data-parallax-speed="0.14"
         className="absolute -top-12 -left-16 h-80 w-80 text-primary opacity-20"
         viewBox="0 0 260 260"
@@ -48,6 +49,7 @@ export function ParallaxDunes() {
         <circle cx="130" cy="130" r="18" fill="#EA862B" fillOpacity="0.25" />
       </svg>
       <svg
+        style={{ willChange: "transform" }}
         data-parallax-speed="-0.12"
         className="absolute top-16 -right-10 h-72 w-72 text-tertiary opacity-25"
         viewBox="0 0 240 240"
@@ -58,6 +60,7 @@ export function ParallaxDunes() {
         <circle cx="80" cy="155" r="24" stroke="#38BDF8" strokeWidth="1.4" />
       </svg>
       <svg
+        style={{ willChange: "transform" }}
         data-parallax-speed="0.08"
         className="absolute bottom-0 left-0 h-56 w-full text-surface-high opacity-60"
         viewBox="0 0 1440 240"

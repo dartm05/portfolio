@@ -66,7 +66,7 @@ export function ScrollEffects() {
       <div
         ref={bar}
         className="fixed left-0 top-0 z-50 h-0.5 w-full origin-left bg-gradient-to-r from-primary via-tertiary to-secondary"
-        style={{ transform: "scaleX(0)" }}
+        style={{ transform: "scaleX(0)", willChange: "transform" }}
         aria-hidden="true"
       />
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
@@ -74,6 +74,7 @@ export function ScrollEffects() {
           ref={dusk}
           className="absolute inset-0"
           style={{
+            willChange: "opacity",
             background:
               "radial-gradient(120% 70% at 50% 100%, rgba(234,134,43,0.2), transparent 60%), radial-gradient(60% 40% at 12% 0%, rgba(234,134,43,0.12), transparent 70%)",
           }}
@@ -82,6 +83,7 @@ export function ScrollEffects() {
           ref={night}
           className="absolute inset-0 opacity-0"
           style={{
+            willChange: "opacity",
             backgroundImage: `${STARS}, linear-gradient(to bottom, rgba(12,45,66,0.5), rgba(15,11,8,0) 75%)`,
           }}
         />
@@ -89,6 +91,7 @@ export function ScrollEffects() {
           ref={dawn}
           className="absolute inset-0 opacity-0"
           style={{
+            willChange: "opacity",
             background:
               "radial-gradient(110% 60% at 50% 100%, rgba(212,168,83,0.22), transparent 65%), linear-gradient(to bottom, rgba(150,70,110,0.14), transparent 55%)",
           }}
