@@ -56,6 +56,8 @@
     "canvasLabel": "Simulador interactivo de ondas y partículas del desierto"
   },
   "contact": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
     "signatureLabel": "Emisor autorizado:",
     "signaturePlaceholder": "Tu firma aquí...",
     "nameLabel": "Tu nombre",

@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 import type { Content } from "@/content";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
@@ -7,13 +7,20 @@ export function Contact({
   contact,
   email,
   location,
+  links,
   ui,
 }: {
   contact: Content["contact"];
   email: string;
   location: string;
+  links: { linkedin: string; github: string };
   ui: Dictionary["contact"];
 }) {
+  const profiles = [
+    { href: links.linkedin, label: ui.linkedin },
+    { href: links.github, label: ui.github },
+  ].filter((profile) => profile.href);
+
   return (
     <section id="contacto" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
       <div className="relative overflow-hidden rounded-sm border border-outline bg-surface-low p-gutter-lg shadow-dune-lg md:p-12">
@@ -40,6 +47,22 @@ export function Contact({
                 </div>
               ) : null}
             </div>
+            {profiles.length > 0 ? (
+              <div className="flex flex-wrap gap-gutter-sm">
+                {profiles.map((profile) => (
+                  <a
+                    key={profile.href}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-gutter-xs rounded-sm border border-outline bg-surface-card px-gutter-md py-gutter-sm font-label text-label-md text-on-surface transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <span>{profile.label}</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div className="lg:col-span-7">
             <ContactForm email={email} ui={ui} />

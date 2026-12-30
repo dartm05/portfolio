@@ -75,6 +75,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             contact={content.contact}
             email={site.email}
             location={site.location}
+            links={site.links}
             ui={ui.contact}
           />
         </main>

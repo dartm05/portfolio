@@ -1,67 +1,81 @@
 {
   "hero": {
-    "badge": "SYSTEMS · DESERT · ED. 2026",
-    "role": "Computer Science Engineer & Generative Systems.",
-    "intro": "I design distributed architectures, computer vision algorithms and real-time graphics with the geometric discipline of the desert and the precision of Japanese ink.",
+    "badge": "AI ENGINEERING · LOUISVILLE, KY",
+    "role": "AI Engineer · RAG, agents and LLM evaluation.",
+    "intro": "I take generative AI systems to production and measure whether they actually get better. I currently lead retrieval quality for Ask Aristides, the University of Louisville's AI student assistant.",
     "marquee": [
-      "Computer Science",
-      "Desert Algorithms",
-      "Generative Code",
-      "Vision & Rust"
+      "AI Engineering",
+      "RAG Systems",
+      "LLM Agents",
+      "LLM Evaluation",
+      "Machine Learning"
     ]
   },
   "about": {
-    "eyebrow": "01 · TECHNICAL PROFILE",
+    "eyebrow": "01 · PROFESSIONAL PROFILE",
     "title": "About me",
-    "intro": "I'm Daniella Arteaga, a computer science engineer focused on distributed systems, applied artificial intelligence and procedural graphics.",
-    "summary": "Like someone mapping shifting dunes, I design resilient software that responds in milliseconds, pairing algorithmic rigor in Rust and Python with immersive, visually striking interfaces.",
+    "intro": "I'm Daniella Arteaga, an AI Engineer. I build language model applications end to end: the retrieval that gives them context, the agents that use tools, and the evaluation that shows whether they work.",
+    "summary": "My foundation is software engineering: more than three years at IBM building banking products, design systems and mobile apps. I hold an M.S. in Computer Science from the University of Louisville, where I'm pursuing a second master's in Business Analytics, and a B.S. in Computer Science from Universidad de los Andes.",
     "skills": [
       {
-        "id": "sistemas",
-        "label": "Systems & Backend",
-        "description": "High-performance APIs in Rust and Go, fault-tolerant distributed architectures, PostgreSQL indexing and real-time telemetry."
+        "id": "rag",
+        "label": "RAG & Retrieval",
+        "description": "Semantic search on Vertex AI, document chunking, re-ranking and ingestion of thousands of pages."
       },
       {
-        "id": "ia",
-        "label": "AI & Algorithms",
-        "description": "Neural networks in PyTorch, computer vision, seismic time-series processing and optimized inference pipelines."
+        "id": "agentes",
+        "label": "Agents & LLMs",
+        "description": "Orchestration with LangGraph and LangChain, tools through MCP, routing between Google and Anthropic models, and security guardrails."
       },
       {
-        "id": "creativo",
-        "label": "Creative Coding",
-        "description": "Graphics engines in WebGL and GLSL, procedural terrain simulation, particle systems and generative audio in WebAssembly."
+        "id": "evaluacion",
+        "label": "Evaluation & Production",
+        "description": "Recall and nDCG metrics, LLM judges, statistical significance testing, and deploying and recovering systems on Google Cloud."
       }
     ]
   },
   "projects": {
-    "eyebrow": "02 · SYSTEMS REPOSITORY",
+    "eyebrow": "02 · SELECTED WORK",
     "title": "Projects",
     "filters": [
       {
-        "id": "sistemas",
-        "label": "Systems"
+        "id": "llm",
+        "label": "LLMs & Agents"
       },
       {
-        "id": "ia",
-        "label": "AI & Data"
-      },
-      {
-        "id": "creativo",
-        "label": "Creative Coding"
+        "id": "ml",
+        "label": "ML & Optimization"
       }
     ],
     "items": [
       {
-        "id": "erosion-procedural-engine",
-        "category": "creativo",
-        "label": "CREATIVE CODING",
-        "title": "Procedural Erosion Engine",
-        "summary": "Graphics engine in WebGL and GLSL simulating wind erosion and fractal dunes at 60 FPS.",
-        "details": "Engine in WebGL2 and C++ compiled to WebAssembly that simulates wind erosion, fractal dunes and particle vector fields at 60 FPS.",
+        "id": "ask-aristides",
+        "category": "llm",
+        "label": "RAG",
+        "title": "Ask Aristides: RAG Retrieval",
+        "summary": "AI assistant for University of Louisville students, searching about 9,800 institutional pages.",
+        "details": "I lead retrieval quality with three student developers: I plan the work, review their PRs and run the deployments. The system's context recall rose from 0.49 to 0.62 on curated questions and from 0.07 to 0.76 on newly covered topics. I built the re-ranking on Vertex AI's Ranking API, which raised nDCG@6 by about 0.05 on two test sets with statistical significance. It adds about 0.3 s at p90 and falls back to the original order if anything fails.",
         "stack": [
-          "WebGL2",
-          "GLSL",
-          "C++ / WASM"
+          "Vertex AI",
+          "Python",
+          "MCP"
+        ],
+        "year": "2026",
+        "url": "",
+        "repo": "",
+        "image": ""
+      },
+      {
+        "id": "agent-orchestration",
+        "category": "llm",
+        "label": "AGENTS",
+        "title": "Agent Orchestration",
+        "summary": "Tool-using agents with multiple LLM providers and security guardrails.",
+        "details": "LangGraph orchestration layer for the University of Louisville's AI platform. It connects the agent to 11 student-data tools and routes requests between Vertex AI and Anthropic. I also built the guardrails that validate data access and the resilience mechanisms: timeouts, a circuit breaker and result caching.",
+        "stack": [
+          "LangGraph",
+          "Vertex AI",
+          "Claude"
         ],
         "year": "",
         "url": "",
@@ -69,16 +83,50 @@
         "image": ""
       },
       {
-        "id": "seismicnet-classifier",
-        "category": "ia",
-        "label": "AI & DATA",
-        "title": "SeismicNet Classifier",
-        "summary": "PyTorch neural network for seismic anomaly detection.",
-        "details": "Deep learning architecture in PyTorch with temporal attention to detect seismic anomalies and classify mineral spectra.",
+        "id": "rag-evaluation",
+        "category": "llm",
+        "label": "EVALUATION",
+        "title": "RAG Evaluation Infrastructure",
+        "summary": "Infrastructure that measures whether each retrieval change is a real improvement.",
+        "details": "A harness replays test questions through the same search as production, matching it on 100 of 100 questions. Results are scored against an answer key built over 1,808 pages, using ranking metrics (Hit@6, MRR and nDCG@6) and bootstrap testing to separate real improvements from noise.",
         "stack": [
           "Python",
+          "Ragas",
+          "AWS Bedrock"
+        ],
+        "year": "2026",
+        "url": "",
+        "repo": "",
+        "image": ""
+      },
+      {
+        "id": "little-search",
+        "category": "llm",
+        "label": "SEMANTIC SEARCH",
+        "title": "Little Search",
+        "summary": "Semantic search engine that finds documents by meaning, not just exact words.",
+        "details": "FastAPI service that splits documents into sliding-window chunks, generates embeddings with sentence-transformers and indexes them in Qdrant for similarity search with metadata filters. The architecture separates the domain from the infrastructure through interfaces, so the embedding model or vector database can be replaced without touching the search logic.",
+        "stack": [
+          "FastAPI",
+          "Qdrant",
+          "Embeddings"
+        ],
+        "year": "2026",
+        "url": "",
+        "repo": "https://github.com/dartm05/little-search",
+        "image": ""
+      },
+      {
+        "id": "pulmonary-embolism-detection",
+        "category": "ml",
+        "label": "DEEP LEARNING",
+        "title": "Pulmonary Embolism Detection",
+        "summary": "Two-stage deep learning model that detects pulmonary embolism in CT scans.",
+        "details": "Pipeline built on the RSNA-STR dataset of more than 12,000 CT angiography studies. A CNN with transfer learning extracts features from each slice, and an LSTM combines them into a study-level prediction. It includes DICOM preprocessing and benchmarks against decision-tree and clustering baselines, on a problem with severe class imbalance.",
+        "stack": [
           "PyTorch",
-          "FastAPI"
+          "TensorFlow",
+          "CNN-LSTM"
         ],
         "year": "",
         "url": "",
@@ -86,120 +134,115 @@
         "image": ""
       },
       {
-        "id": "basaltdb-search",
-        "category": "sistemas",
-        "label": "SYSTEMS",
-        "title": "BasaltDB Search",
-        "summary": "Distributed search engine in Rust with inverted indexes.",
-        "details": "Distributed search engine written in Rust with compact inverted indexes and partition-tolerant replication on top of PostgreSQL.",
+        "id": "cloud-resource-allocation",
+        "category": "ml",
+        "label": "OPTIMIZATION",
+        "title": "Cloud Resource Allocation",
+        "summary": "Hybrid optimization that places virtual machines using 73% fewer servers.",
+        "details": "Combines a genetic algorithm with a Wisdom of Crowds heuristic to decide which server hosts each virtual machine. Validated on real Azure production data (5.5 million requests): at a scale of 1,000 virtual machines, it cut the servers required by 73% and raised utilization from 23% to 85%. It ran 1.5 to 67 times faster than the genetic algorithm alone.",
         "stack": [
-          "Rust",
-          "Tokio",
-          "PostgreSQL"
+          "Genetic Algorithms",
+          "Wisdom of Crowds",
+          "Azure Data"
         ],
         "year": "",
         "url": "",
-        "repo": "",
-        "image": ""
-      },
-      {
-        "id": "sintetizador-eolico",
-        "category": "creativo",
-        "label": "CREATIVE CODING",
-        "title": "Wind Synthesizer",
-        "summary": "Generative audio in WebAssembly and AudioWorklet.",
-        "details": "In-browser modular synthesizer built on AudioWorklet and WebAssembly that turns seismic pulses into generative sound textures.",
-        "stack": [
-          "TypeScript",
-          "WebAudio",
-          "WASM"
-        ],
-        "year": "",
-        "url": "",
-        "repo": "",
+        "repo": "https://github.com/dartm05/vector-packing",
         "image": ""
       }
     ]
   },
   "experience": {
-    "eyebrow": "03 · EXPEDITION LOG",
+    "eyebrow": "03 · CAREER",
     "title": "Experience",
     "items": [
       {
-        "period": "2024 — PRESENT",
-        "company": "Laboratorio Semilla AI",
-        "role": "Senior Software & ML Engineer",
-        "summary": "Building computer vision pipelines, real-time inference and scalable microservices in Python and Rust."
+        "period": "OCT 2026 — PRESENT",
+        "company": "University of Louisville",
+        "role": "AI Engineer",
+        "summary": "I lead retrieval quality for Ask Aristides with a team of three student developers. I built the re-ranking and evaluation infrastructure, and recovered 1,822 chunks lost in production with none missing or duplicated."
       },
       {
-        "period": "2022 — 2024",
-        "company": "Nube Austral Tech",
-        "role": "Full-Stack & Systems Engineer",
-        "summary": "Architecture of high-availability web platforms, search engines and interactive WebGL visualizations."
+        "period": "NOV 2024 — MAY 2026",
+        "company": "University of Louisville",
+        "role": "Software Developer",
+        "summary": "I built the LangGraph agent orchestration, the routing between Vertex AI and Anthropic, and the guardrails that protect student data. I also developed the full-stack platform, including real-time LLM streaming."
       },
       {
-        "period": "2020 — 2022",
-        "company": "Centro de Cómputo Visual",
-        "role": "Graphics & Algorithms Researcher",
-        "summary": "Research on procedural terrain simulation, GLSL shaders and real-time 3D mesh optimization."
+        "period": "JAN 2022 — AUG 2024",
+        "company": "IBM",
+        "role": "Software Engineer",
+        "summary": "I delivered features for a banking app with more than 10 million active users and a design system used by 10+ teams. I led the migration of Angular apps that made load times 65% faster."
+      },
+      {
+        "period": "JUN 2021 — JAN 2022",
+        "company": "IBM",
+        "role": "Software Engineer Intern",
+        "summary": "I shipped two production mobile apps: a retail app in Flutter and behavioral biometrics in Swift for bank fraud detection. I also created a Bash CLI that automates developer environment setup."
+      },
+      {
+        "period": "AUG 2020 — NOV 2020",
+        "company": "Universidad de los Andes",
+        "role": "Undergraduate Research Assistant",
+        "summary": "I built a full-stack portfolio management platform with React, Node.js and MongoDB, featuring an interactive diagram canvas."
       }
     ]
   },
   "lab": {
-    "eyebrow": "03B · LIVE GENERATIVE CODE",
+    "eyebrow": "04 · INTERACTIVE SIMULATION",
     "title": "Lab",
-    "intro": "Tune the physical parameters in real time. Every change recalculates the canvas simulation and alters the wind and the dunes in the background."
+    "intro": "A space to experiment: adjust the wind, frequency and particles, and watch the dunes respond in real time."
   },
   "stack": {
-    "eyebrow": "03C · INFRASTRUCTURE & PUBLICATIONS",
-    "title": "Stack & Research",
-    "intro": "Low-level tooling, deep learning and technical notes applied to high-concurrency systems.",
+    "eyebrow": "05 · TOOLS",
+    "title": "AI Stack",
+    "intro": "The technologies I use to build, evaluate and deploy AI systems.",
     "items": [
       {
-        "category": "SYSTEMS · CONCURRENCY",
-        "name": "Rust & Tokio",
-        "description": "Garbage-collection-free indexing engines, gRPC servers and low-latency lock-free data structures.",
-        "highlight": "Benchmark: 140k req/s · P99 < 2.1ms"
+        "category": "RAG",
+        "name": "Vertex AI & ChromaDB",
+        "description": "Semantic search, embeddings and re-ranking that give models reliable context.",
+        "highlight": "Ask Aristides: recall from 0.49 to 0.62"
       },
       {
-        "category": "AI · TIME SERIES",
-        "name": "Python & PyTorch",
-        "description": "Lightweight transformers for seismic anomaly detection, INT8 quantization and ONNX Runtime deployment.",
-        "highlight": "Paper 2025 · F1-Score 0.964"
+        "category": "AGENTS · LLMs",
+        "name": "LangGraph, LangChain & MCP",
+        "description": "Tool-using agents on Google, Anthropic and OpenAI models.",
+        "highlight": ""
       },
       {
-        "category": "GRAPHICS · SHADERS",
-        "name": "WebGL2 & GLSL",
-        "description": "Procedural wind-erosion simulation, dune raymarching and GPU particle systems in the browser.",
-        "highlight": "Steady 60 FPS · 100k particles"
+        "category": "EVALUATION",
+        "name": "Ragas & AWS Bedrock",
+        "description": "LLM judges, ranking metrics and statistical significance testing.",
+        "highlight": "Production replay: 100 of 100 questions matched"
       },
       {
-        "category": "NATIVE COMPUTE",
-        "name": "C++ & WebAssembly",
-        "description": "Compiled audio DSP and deterministic physics simulators for safe execution on the web and the edge.",
-        "highlight": "Binary < 180 KB · SIMD enabled"
+        "category": "DEEP LEARNING",
+        "name": "PyTorch & TensorFlow",
+        "description": "CNNs and LSTMs, transfer learning and medical image processing.",
+        "highlight": "12,000+ CT studies"
       },
       {
-        "category": "DATA · CONSENSUS",
-        "name": "PostgreSQL & Raft",
-        "description": "Geospatial partitioning, GiST/GIN indexes and fault-tolerant replication in distributed clusters.",
-        "highlight": "Open Source · 420+ stars"
+        "category": "CLOUD · DATA",
+        "name": "Google Cloud, AWS & Docker",
+        "description": "Deployments with Cloud Run, Kubernetes and GitHub Actions; data in PostgreSQL, MongoDB and Redis.",
+        "highlight": "Google Cloud Associate Cloud Engineer: in progress"
       },
       {
-        "category": "OPEN RESEARCH",
-        "name": "Architecture Notes",
-        "description": "Technical articles on anisotropic Perlin noise, dependency graphs and scientific visualization.",
-        "highlight": "6 technical publications · MIT"
+        "category": "SOFTWARE",
+        "name": "Python, TypeScript & Java",
+        "description": "APIs with Node.js and Spring Boot, and interfaces in React, Next.js and Angular.",
+        "highlight": ""
       }
     ]
   },
   "contact": {
-    "eyebrow": "04 · DIRECT CHANNEL",
+    "eyebrow": "06 · LET'S TALK",
     "title": "Contact",
-    "intro": "Shall we build something out of the ordinary? Type your name and watch your transmission get sealed in real time."
+    "intro": "Have a role, a project or an idea in AI engineering? Tell me what you're working on."
   },
   "footer": {
-    "title": "Desert Codex",
-    "note": "Computer Science · Code & Geometry · 2026"
+    "title": "AI Engineer",
+    "note": "Louisville, KY · 2026"
   }
 }
