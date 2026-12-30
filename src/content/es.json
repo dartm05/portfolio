@@ -105,11 +105,11 @@
         "label": "BÚSQUEDA SEMÁNTICA",
         "title": "Little Search",
         "summary": "Motor de búsqueda semántica que encuentra documentos por significado, no solo por palabras exactas.",
-        "details": "API en FastAPI que divide los documentos en fragmentos con ventana deslizante, genera embeddings con sentence-transformers y los indexa en Qdrant para buscarlos por similitud, con filtros por metadatos. La arquitectura separa el dominio de la infraestructura mediante interfaces, de modo que el modelo de embeddings o la base vectorial se pueden reemplazar sin tocar la lógica de búsqueda.",
+        "details": "API en FastAPI que divide los documentos en fragmentos con ventana deslizante, genera embeddings con sentence-transformers y los indexa en Qdrant para buscarlos por similitud, con filtros por metadatos. La arquitectura separa el dominio de la infraestructura mediante interfaces, de modo que el modelo de embeddings o la base vectorial se pueden reemplazar sin tocar la lógica de búsqueda. El entorno en Docker Compose define la siguiente etapa, en desarrollo: workers de Celery con colas separadas para fragmentar, generar embeddings e indexar, caché de consultas en Redis y resúmenes de resultados con LLMs mediante Ollama u OpenAI.",
         "stack": [
           "FastAPI",
           "Qdrant",
-          "Embeddings"
+          "Docker"
         ],
         "year": "2026",
         "url": "",

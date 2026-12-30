@@ -105,11 +105,11 @@
         "label": "SEMANTIC SEARCH",
         "title": "Little Search",
         "summary": "Semantic search engine that finds documents by meaning, not just exact words.",
-        "details": "FastAPI service that splits documents into sliding-window chunks, generates embeddings with sentence-transformers and indexes them in Qdrant for similarity search with metadata filters. The architecture separates the domain from the infrastructure through interfaces, so the embedding model or vector database can be replaced without touching the search logic.",
+        "details": "FastAPI service that splits documents into sliding-window chunks, generates embeddings with sentence-transformers and indexes them in Qdrant for similarity search with metadata filters. The architecture separates the domain from the infrastructure through interfaces, so the embedding model or vector database can be replaced without touching the search logic. The Docker Compose environment lays out the next stage, in development: Celery workers with separate queues for chunking, embedding and indexing, query caching in Redis, and LLM result summaries through Ollama or OpenAI.",
         "stack": [
           "FastAPI",
           "Qdrant",
-          "Embeddings"
+          "Docker"
         ],
         "year": "2026",
         "url": "",
