@@ -12,10 +12,8 @@
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
-    "lab": "Lab",
     "stack": "Stack",
-    "contact": "Contact",
-    "mobileLab": "Lab"
+    "contact": "Contact"
   },
   "pulse": {
     "activate": "Activate Pulse",
@@ -45,15 +43,6 @@
     "stackLabel": "Stack",
     "visitSite": "Visit site",
     "viewRepo": "View repository"
-  },
-  "lab": {
-    "wind": "Wind speed",
-    "freq": "Dune frequency",
-    "density": "Particle density",
-    "reset": "Reset",
-    "attract": "Attract leviathans",
-    "telemetry": "Wind: {wind}x · Wave: {freq}x · Nodes: {density}",
-    "canvasLabel": "Interactive simulator of desert waves and particles"
   },
   "contact": {
     "linkedin": "LinkedIn",

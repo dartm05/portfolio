@@ -188,13 +188,8 @@
       }
     ]
   },
-  "lab": {
-    "eyebrow": "04 · INTERACTIVE SIMULATION",
-    "title": "Lab",
-    "intro": "A space to experiment: adjust the wind, frequency and particles, and watch the dunes respond in real time."
-  },
   "stack": {
-    "eyebrow": "05 · TOOLS",
+    "eyebrow": "04 · TOOLS",
     "title": "AI Stack",
     "intro": "The technologies I use to build, evaluate and deploy AI systems.",
     "items": [
@@ -237,7 +232,7 @@
     ]
   },
   "contact": {
-    "eyebrow": "06 · LET'S TALK",
+    "eyebrow": "05 · LET'S TALK",
     "title": "Contact",
     "intro": "Have a role, a project or an idea in AI engineering? Tell me what you're working on."
   },

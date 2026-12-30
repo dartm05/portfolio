@@ -35,12 +35,6 @@ export function Hero({
                 <span className="font-label text-label-sm">{hero.badge}</span>
               </div>
             ) : null}
-            <span
-              className="border border-primary bg-surface-card px-2 py-1 font-display text-label-sm font-bold tracking-widest text-primary"
-              aria-hidden="true"
-            >
-              砂丘 · 創
-            </span>
           </div>
 
           <div className="relative w-full" {...revealItem()}>
@@ -148,13 +142,6 @@ export function Hero({
                 </span>
               </figcaption>
             </figure>
-
-            <div
-              className="hanko-seal absolute -right-10 top-12 hidden flex-col items-center justify-center border border-primary bg-surface-low px-2 py-3 font-display text-label-sm font-bold text-primary shadow-dune-sm sm:flex"
-              aria-hidden="true"
-            >
-              砂の惑星・知性
-            </div>
 
             {projectCount > 0 ? (
               <a

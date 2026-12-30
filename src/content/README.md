@@ -32,7 +32,7 @@ Los componentes leen estos archivos; no se toca código para cambiar textos.
 | Categorías para filtrar proyectos | `projects.filters[]` → `id` y `label`. Cada proyecto usa un `id` en su `category` |
 | Experiencia laboral / académica | `experience.items[]` → `period`, `company`, `role`, `summary` |
 | Tecnologías / herramientas / publicaciones destacadas | `stack.items[]` → `category`, `name`, `description`, `highlight` (dato o logro verificable; vacío si no hay) |
-| Textos introductorios de sección | `lab.intro`, `stack.intro`, `contact.intro` (pueden quedar vacíos) |
+| Textos introductorios de sección | `stack.intro`, `contact.intro` (pueden quedar vacíos) |
 | Pie de página | `footer.title` y `footer.note` |
 
 ### Un proyecto (`projects.items[]`)
@@ -87,4 +87,4 @@ Marca cada punto cuando tenga información real (en ambos idiomas):
 - [ ] Proyectos (`projects`) + imágenes
 - [ ] Experiencia (`experience`)
 - [ ] Stack e investigación (`stack`)
-- [ ] Laboratorio y contacto (`lab`, `contact`) y pie de página (`footer`)
+- [ ] Contacto (`contact`) y pie de página (`footer`)

@@ -12,10 +12,8 @@
     "about": "Acerca de mí",
     "projects": "Proyectos",
     "experience": "Experiencia",
-    "lab": "Laboratorio",
     "stack": "Stack",
-    "contact": "Contacto",
-    "mobileLab": "Lab"
+    "contact": "Contacto"
   },
   "pulse": {
     "activate": "Activar Pulso",
@@ -45,15 +43,6 @@
     "stackLabel": "Stack",
     "visitSite": "Visitar sitio",
     "viewRepo": "Ver repositorio"
-  },
-  "lab": {
-    "wind": "Velocidad del viento",
-    "freq": "Frecuencia de duna",
-    "density": "Densidad de partículas",
-    "reset": "Reiniciar",
-    "attract": "Atraer leviatanes",
-    "telemetry": "Viento: {wind}x · Onda: {freq}x · Nodos: {density}",
-    "canvasLabel": "Simulador interactivo de ondas y partículas del desierto"
   },
   "contact": {
     "linkedin": "LinkedIn",

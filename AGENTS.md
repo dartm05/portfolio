@@ -55,9 +55,9 @@ El diseño se hizo en Google Stitch (proyecto "Botanical Interactive Portfolio")
 (escritorio y móvil). La versión de flores ("Herbario Vivo"), la "Edición Cinética" y su design system **están descartadas: no las uses.**
 
 - Referencia de escritorio: `design/arrakis-desktop.html` (HTML con Tailwind por CDN). El sitio ya está implementado a partir de él; úsalo solo como guía visual.
-- Secciones, en orden: `inicio`, `acerca`, `proyectos`, `experiencia`, `laboratorio`, `stack`, `contacto`.
+- Secciones, en orden: `inicio`, `acerca`, `proyectos`, `experiencia`, `stack`, `contacto`.
 - En móvil: barra de navegación inferior fija, proyectos en carrusel horizontal con snap, escala tipográfica más pequeña.
-- Interactividad del diseño: dunas procedurales en canvas, "gusanos" y partículas de fondo, ondas sísmicas al hacer clic ("Pulso" / "Onda Sísmica"), laboratorio con sliders (viento, frecuencia, partículas), chips de habilidades, filtro de proyectos y modal de detalle.
+- Interactividad del diseño: dunas procedurales en canvas, "gusanos" y partículas de fondo, ondas sísmicas al hacer clic ("Pulso" / "Onda Sísmica"), chips de habilidades, filtro de proyectos y modal de detalle.
 - Todo lo animado debe respetar `prefers-reduced-motion`.
 
 ### Tokens (pasarlos a `@theme` en `globals.css`; el diseño solo tiene modo oscuro)
@@ -103,7 +103,7 @@ Reglas:
 ## Código del sitio
 
 - `src/app/[lang]/page.tsx` arma la página; cada sección es un componente en `src/components/site/`.
-- `src/components/dune/` contiene lo interactivo: `DuneProvider` (estado compartido: viento, frecuencia, densidad, pulsos sísmicos), los canvas (fondo ambiental, portada, laboratorio) y el parallax. Los canvas leen el estado desde un `ref` mutable para no re-renderizar en cada frame; no lo cambies a `useState`.
+- `src/components/dune/` contiene lo interactivo: `DuneProvider` (estado compartido: viento, frecuencia, densidad, pulsos sísmicos), los canvas (fondo ambiental, portada) y el parallax. Los canvas leen el estado desde un `ref` mutable para no re-renderizar en cada frame; no lo cambies a `useState`.
 - `dune/sandworm.ts` es el motor de los Shai-Hulud (canvas puro, sin React); `AmbientCanvas` los instancia. Nunca modifiques `sim.current` desde un componente: usa sus métodos (`kick`, `decay`) o el `DuneProvider`.
 - Animación al hacer scroll: `RevealSection` + `revealItem()` (cada elemento aparece al entrar en pantalla; los que entran juntos se escalonan), `DecodedHeading` (títulos que se "decodifican"), `Contour` (curvas que se trazan), `ExperienceConduit` y `ScrollEffects` (ciclo atardecer → noche → amanecer, barra de progreso y tormenta de arena según la velocidad del scroll). El contenido siempre está en el HTML; el CSS que lo oculta solo actúa con JavaScript activo y sin `prefers-reduced-motion`. Mantén ese cuidado en cualquier efecto nuevo.
 - Elementos `position: fixed` van **fuera** de `ShakeRoot` (el temblor usa `transform`, que rompería el `fixed`). `ShakeRoot` lleva `z-20` a propósito: sin él, el contenido queda debajo del canvas mientras dura el temblor.

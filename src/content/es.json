@@ -188,13 +188,8 @@
       }
     ]
   },
-  "lab": {
-    "eyebrow": "04 · SIMULACIÓN INTERACTIVA",
-    "title": "Laboratorio",
-    "intro": "Un espacio para experimentar: ajusta el viento, la frecuencia y las partículas, y observa cómo las dunas responden en tiempo real."
-  },
   "stack": {
-    "eyebrow": "05 · HERRAMIENTAS",
+    "eyebrow": "04 · HERRAMIENTAS",
     "title": "Stack de IA",
     "intro": "Las tecnologías con las que construyo, evalúo y despliego sistemas de IA.",
     "items": [
@@ -237,7 +232,7 @@
     ]
   },
   "contact": {
-    "eyebrow": "06 · HABLEMOS",
+    "eyebrow": "05 · HABLEMOS",
     "title": "Contacto",
     "intro": "¿Tienes una vacante, un proyecto o una idea en AI Engineering? Cuéntame en qué estás trabajando."
   },
