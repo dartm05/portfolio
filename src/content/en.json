@@ -1,0 +1,148 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "lab": "Lab",
+    "stack": "Stack",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "SYSTEMS · ED. 2026",
+    "headline": { "before": "Code between ", "highlight": "dunes", "after": " and geometry." },
+    "intro": "Portfolio of Daniella Arteaga, computer science engineer. Distributed systems, AI and generative code.",
+    "marquee": [
+      "DISTRIBUTED SYSTEMS",
+      "RUST & PYTHON",
+      "ARTIFICIAL INTELLIGENCE",
+      "CREATIVE CODING",
+      "PROCEDURAL GEOMETRY",
+      "WEBGL & WASM"
+    ]
+  },
+  "about": {
+    "eyebrow": "01 · TECHNICAL PROFILE",
+    "title": "About me",
+    "summary": "I design resilient architectures, deep learning algorithms and real-time simulations where mathematical precision takes visual form.",
+    "skills": [
+      {
+        "id": "sistemas",
+        "label": "Systems",
+        "description": "High-performance APIs in Rust and Go, fault-tolerant distributed architectures, PostgreSQL indexing and real-time telemetry."
+      },
+      {
+        "id": "ia",
+        "label": "AI & Algorithms",
+        "description": "Neural networks in PyTorch, computer vision, seismic time-series processing and optimized inference pipelines."
+      },
+      {
+        "id": "creativo",
+        "label": "Creative Coding",
+        "description": "Graphics engines in WebGL and GLSL, procedural terrain simulation, particle systems and generative audio in WebAssembly."
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "02 · REPOSITORY",
+    "title": "Projects",
+    "filters": [
+      { "id": "creativo", "label": "Creative" },
+      { "id": "ia", "label": "AI" },
+      { "id": "sistemas", "label": "Systems" }
+    ],
+    "items": [
+      {
+        "id": "erosion-procedural-engine",
+        "category": "creativo",
+        "label": "CREATIVE CODING",
+        "title": "Procedural Erosion Engine",
+        "summary": "Physical dune simulator in WebGL2 and WebAssembly at 60 FPS.",
+        "details": "Engine in WebGL2 and C++ compiled to WebAssembly that simulates wind erosion, fractal dunes and particle vector fields at 60 FPS.",
+        "stack": ["WebGL2", "GLSL", "C++ / WASM"],
+        "year": "",
+        "url": "",
+        "repo": "",
+        "image": ""
+      },
+      {
+        "id": "seismicnet-classifier",
+        "category": "ia",
+        "label": "AI & DATA",
+        "title": "SeismicNet Classifier",
+        "summary": "PyTorch neural network for seismic anomaly detection.",
+        "details": "Deep learning architecture in PyTorch with temporal attention to detect seismic anomalies and classify mineral spectra.",
+        "stack": ["Python", "PyTorch", "FastAPI"],
+        "year": "",
+        "url": "",
+        "repo": "",
+        "image": ""
+      },
+      {
+        "id": "basaltdb-search",
+        "category": "sistemas",
+        "label": "SYSTEMS",
+        "title": "BasaltDB Search",
+        "summary": "Distributed search engine in Rust with inverted indexes.",
+        "details": "Distributed search engine written in Rust with compact inverted indexes and partition-tolerant replication on top of PostgreSQL.",
+        "stack": ["Rust", "Tokio", "PostgreSQL"],
+        "year": "",
+        "url": "",
+        "repo": "",
+        "image": ""
+      },
+      {
+        "id": "sintetizador-eolico",
+        "category": "creativo",
+        "label": "CREATIVE CODING",
+        "title": "Wind Synthesizer",
+        "summary": "Generative audio in WebAssembly and AudioWorklet.",
+        "details": "In-browser modular synthesizer built on AudioWorklet and WebAssembly that turns seismic pulses into generative sound textures.",
+        "stack": ["TypeScript", "WebAudio", "WASM"],
+        "year": "",
+        "url": "",
+        "repo": "",
+        "image": ""
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "03 · EXPEDITION LOG",
+    "title": "Experience",
+    "items": [
+      {
+        "period": "2024 — PRESENT",
+        "company": "Laboratorio Semilla AI",
+        "role": "Senior Software & ML Engineer",
+        "summary": "Computer vision pipelines, real-time inference and microservices in Python and Rust."
+      },
+      {
+        "period": "2022 — 2024",
+        "company": "Nube Austral Tech",
+        "role": "Full-Stack & Systems Engineer",
+        "summary": "High-availability web platforms, search engines and WebGL visualizations."
+      },
+      {
+        "period": "2020 — 2022",
+        "company": "Centro de Cómputo Visual",
+        "role": "Graphics & Algorithms Researcher",
+        "summary": "Procedural terrain simulation, GLSL shaders and 3D mesh optimization."
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "03C · INFRASTRUCTURE",
+    "title": "Stack & Research",
+    "items": [
+      { "category": "SYSTEMS", "name": "Rust & Tokio", "highlight": "140k req/s · P99 < 2ms" },
+      { "category": "AI · ML", "name": "PyTorch", "highlight": "Paper 2025 · F1 0.964" },
+      { "category": "GRAPHICS", "name": "WebGL2 & GLSL", "highlight": "60 FPS · 100k nodes" },
+      { "category": "NATIVE", "name": "C++ & WASM", "highlight": "Binary < 180 KB" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "04 · DIRECT CHANNEL",
+    "title": "Contact",
+    "intro": ""
+  }
+}

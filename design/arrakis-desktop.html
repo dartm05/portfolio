@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniella Arteaga — Códice del Desierto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-surface': '#0F0B08',
+            'dark-surface-low': '#17110C',
+            'dark-surface-card': '#1F1711',
+            'dark-surface-high': '#2B2017',
+            'dark-on-surface': '#F4E9D8',
+            'dark-on-surface-variant': '#C9B8A3',
+            'dark-outline': '#523F2D',
+            'dark-primary': '#EA862B',
+            'dark-on-primary': '#120A03',
+            'dark-primary-container': '#3D2109',
+            'dark-on-primary-container': '#FFD8B5',
+            'dark-secondary': '#38BDF8',
+            'dark-on-secondary': '#061824',
+            'dark-secondary-container': '#0C2D42',
+            'dark-on-secondary-container': '#BCE8FF',
+            'dark-tertiary': '#D4A853',
+            'dark-on-tertiary': '#1A1205',
+            'dark-tertiary-container': '#33250B',
+            'dark-on-tertiary-container': '#F7DFAA',
+            'dark-scrim': '#000000',
+          },
+          fontFamily: {
+            display: ['"Shippori Mincho"', 'serif'],
+            headline: ['"Shippori Mincho"', 'serif'],
+            body: ['"Sora"', 'sans-serif'],
+            label: ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['68px', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+            'display-lg-mobile': ['38px', { lineHeight: '1.08', letterSpacing: '-0.015em' }],
+            'display-md': ['48px', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
+            'display-md-mobile': ['32px', { lineHeight: '1.12', letterSpacing: '-0.01em' }],
+            'headline-lg': ['34px', { lineHeight: '1.15', letterSpacing: '-0.01em' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '1.2' }],
+            'headline-md': ['26px', { lineHeight: '1.25' }],
+            'headline-sm': ['21px', { lineHeight: '1.3' }],
+            'body-lg': ['18px', { lineHeight: '1.65' }],
+            'body-md': ['15px', { lineHeight: '1.65' }],
+            'label-lg': ['14px', { lineHeight: '1.4', letterSpacing: '0.03em' }],
+            'label-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.04em' }],
+            'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0.06em' }],
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '72px',
+          },
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Arrakis Kinetic Keyframes */
+    @keyframes drawDune {
+      from { stroke-dashoffset: 1400; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes floatDune {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    @keyframes slowAstrolabe {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes reverseAstrolabe {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes marqueeDune {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes thumperRipple {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+    }
+    @keyframes seismicShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, -1px); }
+      80% { transform: translate(2px, 2px); }
+    }
+    @keyframes spicePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 134, 43, 0.35); }
+      50% { box-shadow: 0 0 24px 4px rgba(56, 189, 248, 0.25); }
+    }
+
+    .draw-dune-line {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: drawDune 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-float-dune {
+      animation: floatDune 6.5s ease-in-out infinite;
+    }
+    .animate-astrolabe {
+      animation: slowAstrolabe 48s linear infinite;
+    }
+    .animate-astrolabe-rev {
+      animation: reverseAstrolabe 34s linear infinite;
+    }
+    .animate-marquee-dune {
+      display: flex;
+      width: max-content;
+      animation: marqueeDune 30s linear infinite;
+    }
+    .animate-marquee-dune:hover {
+      animation-play-state: paused;
+    }
+    .animate-spice-pulse {
+      animation: spicePulse 4s ease-in-out infinite;
+    }
+    .seismic-active {
+      animation: seismicShake 260ms ease-in-out;
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt & Reticle Glow */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 260ms ease;
+    }
+    .tilt-card:hover {
+      border-color: #EA862B;
+    }
+    .dune-shadow {
+      box-shadow: 6px 6px 0px #2B2017;
+    }
+    .dune-shadow-lg {
+      box-shadow: 10px 10px 0px #2B2017;
+    }
+
+    /* Japanese Hanko Seal Styling */
+    .hanko-seal {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.14em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-dune, .animate-astrolabe, .animate-astrolabe-rev, .animate-marquee-dune, .animate-spice-pulse, .draw-dune-line {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary relative overflow-x-hidden">
+
+  <!-- Ambient Desert Wind, Spice Dust & Gliding Sandworms Canvas -->
+  <canvas id="spice-canvas" class="pointer-events-none fixed inset-0 z-10" aria-hidden="true"></canvas>
+
+  <!-- Seismic Shockwave Layer -->
+  <div id="thumper-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-30" aria-hidden="true"></div>
+
+  <div id="arrakis-root" class="min-h-screen relative flex flex-col">
+
+    <!-- Multi-Layer Parallax Desert Dunes & Japanese Seigaiha Ripples -->
+    <div id="parallax-dunes" class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <!-- Top-Left Geometric Sun & Seigaiha Ripples -->
+      <svg data-parallax-speed="0.14" class="parallax-item absolute -top-12 -left-16 w-80 h-80 text-dark-primary opacity-20" viewBox="0 0 260 260" fill="none">
+        <circle cx="130" cy="130" r="110" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <circle cx="130" cy="130" r="82" stroke="#D4A853" stroke-width="1"/>
+        <circle cx="130" cy="130" r="54" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 4"/>
+        <circle cx="130" cy="130" r="18" fill="#EA862B" fill-opacity="0.25"/>
+      </svg>
+
+      <!-- Top-Right Twin Moons -->
+      <svg data-parallax-speed="-0.12" class="parallax-item absolute top-16 -right-10 w-72 h-72 text-dark-tertiary opacity-25" viewBox="0 0 240 240" fill="none">
+        <circle cx="145" cy="90" r="56" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M120 45 C140 70, 140 110, 120 135" stroke="currentColor" stroke-width="1"/>
+        <circle cx="80" cy="155" r="24" stroke="#38BDF8" stroke-width="1.4"/>
+      </svg>
+
+      <!-- Bottom Horizon Layered Sand Dunes -->
+      <svg data-parallax-speed="0.08" class="parallax-item absolute bottom-0 left-0 w-full h-56 text-dark-surface-high opacity-60" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none">
+        <path d="M0 160 Q320 60 680 150 T1440 120 L1440 240 L0 240 Z" fill="currentColor"/>
+        <path d="M0 190 Q420 110 860 180 T1440 155 L1440 240 L0 240 Z" fill="#17110C"/>
+        <path d="M0 160 Q320 60 680 150 T1440 120" stroke="#EA862B" stroke-opacity="0.35" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded-sm">
+          <!-- Geometric Desert Prism Emblem -->
+          <svg class="w-9 h-9 text-dark-primary transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polygon points="18,3 33,18 18,33 3,18" stroke="currentColor" stroke-width="1.5"/>
+            <polygon points="18,9 27,18 18,27 9,18" stroke="#38BDF8" stroke-width="1.2"/>
+            <circle cx="18" cy="18" r="3" fill="#EA862B"/>
+          </svg>
+          <span class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-on-surface leading-none">Daniella Arteaga</span>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg" aria-label="Navegación principal">
+          <a href="#acerca" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Acerca de mí</a>
+          <a href="#proyectos" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Proyectos</a>
+          <a href="#experiencia" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Experiencia</a>
+          <a href="#laboratorio" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Laboratorio</a>
+          <a href="#stack" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Stack</a>
+          <a href="#contacto" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Contacto</a>
+
+          <button
+            id="thumper-mode-btn"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary font-label text-label-md transition-transform duration-200 hover:-translate-y-0.5 hover:bg-dark-secondary hover:text-dark-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-secondary"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+            <span id="thumper-btn-label">Activar Pulso (<span id="pulse-count">0</span>)</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative z-20 flex-1">
+
+      <!-- 1. HERO STAGE — DESERT GEOMETRY & JAPANESE MINCHO EDITORIAL -->
+      <section id="inicio" class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-section relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left: Shippori Mincho Display + Hanko Seal + Self-Drawing Dune Horizon -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md relative">
+            <div class="flex items-center gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-dark-primary-container text-dark-on-primary-container border border-dark-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wb_twilight</span>
+                <span class="font-label text-label-sm">SISTEMAS · DESIERTO · ED. 2026</span>
+              </div>
+              <!-- Japanese-style Hanko Stamp -->
+              <span class="px-2 py-1 border border-dark-primary text-dark-primary font-display font-bold text-label-sm tracking-widest bg-dark-surface-card" aria-hidden="true">砂丘 · 創</span>
+            </div>
+
+            <div class="relative w-full">
+              <h1 class="font-display font-bold text-display-lg-mobile md:text-display-lg text-dark-on-surface leading-none text-balance">
+                Daniella <span class="text-dark-primary">Arteaga</span>
+              </h1>
+              <!-- Self-drawing SVG Dune Horizon -->
+              <svg class="w-full max-w-md h-10 text-dark-primary mt-1" viewBox="0 0 360 36" fill="none" aria-hidden="true">
+                <path class="draw-dune-line" d="M2 26 Q90 6 180 22 T354 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="draw-dune-line" d="M40 30 Q140 16 250 28" stroke="#38BDF8" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="354" cy="14" r="3.5" fill="#38BDF8"/>
+              </svg>
+            </div>
+
+            <p class="font-headline font-semibold text-headline-md text-dark-tertiary text-balance">
+              Ingeniera en Ciencias de la Computación &amp; Sistemas Generativos.
+            </p>
+
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Diseño arquitecturas distribuidas, algoritmos de visión por computadora y gráficos en tiempo real con la disciplina geométrica del desierto y la precisión de la tinta japonesa.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a
+                href="#proyectos"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-lg font-medium transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
+              >
+                <span>Explorar sistemas</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <button
+                id="spice-burst-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-dark-surface-card text-dark-secondary border border-dark-secondary font-label text-label-lg transition-transform duration-200 hover:bg-dark-secondary-container hover:text-dark-on-secondary-container hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-secondary"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grain</span>
+                <span>Onda Sísmica</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Kinetic Astrolabe & Live Procedural Dune Horizon Canvas -->
+          <div class="lg:col-span-6 relative flex items-center justify-center py-gutter-lg">
+            <!-- Rotating Double Astrolabe Rings -->
+            <svg class="animate-astrolabe absolute w-[340px] h-[340px] md:w-[460px] md:h-[460px] text-dark-outline pointer-events-none" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <circle cx="200" cy="200" r="188" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 6"/>
+              <circle cx="200" cy="12" r="5" fill="#EA862B"/>
+              <circle cx="388" cy="200" r="4" fill="#38BDF8"/>
+              <circle cx="200" cy="388" r="5" fill="#D4A853"/>
+              <circle cx="12" cy="200" r="4" fill="#EA862B"/>
+            </svg>
+            <svg class="animate-astrolabe-rev absolute w-[280px] h-[280px] md:w-[390px] md:h-[390px] text-dark-primary/40 pointer-events-none" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <polygon points="180,14 346,180 180,346 14,180" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+            </svg>
+
+            <div class="relative z-10 w-full max-w-sm">
+              <figure class="bg-dark-surface-card border border-dark-outline rounded-t-full rounded-b-sm p-gutter-md dune-shadow-lg animate-spice-pulse transition-transform duration-300 hover:scale-[1.02]">
+                <div class="w-full h-80 md:h-[420px] rounded-t-full rounded-b-sm border border-dark-outline bg-dark-surface overflow-hidden relative">
+                  <canvas id="hero-dune-canvas" class="w-full h-full block" aria-label="Simulación procedural en tiempo real de dunas en movimiento bajo dos lunas"></canvas>
+                </div>
+                <figcaption class="pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-sm px-gutter-sm">
+                  <span class="font-display font-semibold text-headline-sm text-dark-on-surface leading-none">Horizonte Dinámico</span>
+                  <span class="font-label text-label-sm text-dark-secondary leading-none">GLSL &amp; SVG</span>
+                </figcaption>
+              </figure>
+
+              <!-- Vertical Japanese Seal Accent (Desktop) -->
+              <div class="hidden sm:flex flex-col items-center justify-center absolute -right-10 top-12 px-2 py-3 bg-dark-surface-low border border-dark-primary text-dark-primary hanko-seal font-display font-bold text-label-sm dune-shadow" aria-hidden="true">
+                砂の惑星・知性
+              </div>
+
+              <!-- Orbiting Telemetry Tag -->
+              <a href="#proyectos" class="animate-float-dune hidden sm:flex absolute -bottom-4 -left-6 px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-low border border-dark-secondary dune-shadow items-center gap-gutter-xs hover:bg-dark-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">code_blocks</span>
+                <span class="font-label text-label-sm text-dark-on-surface">02 · 4 Sistemas CS</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTINUOUS ARRAKIS TELEMETRY MARQUEE -->
+      <div class="border-y border-dark-outline bg-dark-surface-low py-gutter-md overflow-hidden select-none" aria-hidden="true">
+        <div class="animate-marquee-dune items-center gap-gutter-xl">
+          <span class="font-display font-semibold text-headline-md text-dark-primary px-gutter-lg">Ciencias de la Computación</span>
+          <span class="font-label text-label-sm text-dark-secondary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-on-surface px-gutter-lg">Algoritmos del Desierto</span>
+          <span class="font-label text-label-sm text-dark-tertiary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-primary px-gutter-lg">Código Generativo</span>
+          <span class="font-label text-label-sm text-dark-secondary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-on-surface px-gutter-lg">Visión &amp; Rust</span>
+          <span class="font-label text-label-sm text-dark-tertiary">◈</span>
+          <!-- Duplicate track -->
+          <span class="font-display font-semibold text-headline-md text-dark-primary px-gutter-lg">Ciencias de la Computación</span>
+          <span class="font-label text-label-sm text-dark-secondary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-on-surface px-gutter-lg">Algoritmos del Desierto</span>
+          <span class="font-label text-label-sm text-dark-tertiary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-primary px-gutter-lg">Código Generativo</span>
+          <span class="font-label text-label-sm text-dark-secondary">◈</span>
+          <span class="font-display font-semibold text-headline-md text-dark-on-surface px-gutter-lg">Visión &amp; Rust</span>
+          <span class="font-label text-label-sm text-dark-tertiary">◈</span>
+        </div>
+      </div>
+
+      <!-- 2. ACERCA DE MÍ — PROCEDURAL CODEX -->
+      <section id="acerca" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="bg-dark-surface-low border border-dark-outline rounded-sm p-gutter-lg md:p-12 dune-shadow-lg relative">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Procedural Geometric Monogram & Radar -->
+            <div class="lg:col-span-5 flex justify-center relative">
+              <div class="relative max-w-sm w-full">
+                <div class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-md dune-shadow transition-transform duration-300 hover:-translate-y-1">
+                  <div class="w-full h-80 md:h-96 rounded-sm border border-dark-outline bg-dark-surface flex items-center justify-center relative overflow-hidden">
+                    <svg class="w-full h-full" viewBox="0 0 320 380" fill="none" aria-label="Diagrama geométrico generativo del perfil de Daniella Arteaga">
+                      <!-- Subtle coordinate grid -->
+                      <path d="M0 95 H320 M0 190 H320 M0 285 H320 M80 0 V380 M160 0 V380 M240 0 V380" stroke="#2B2017" stroke-width="1"/>
+                      <!-- Concentric radar rings -->
+                      <circle cx="160" cy="180" r="118" stroke="#523F2D" stroke-width="1" stroke-dasharray="4 6"/>
+                      <circle cx="160" cy="180" r="84" stroke="#EA862B" stroke-opacity="0.55" stroke-width="1.2"/>
+                      <circle cx="160" cy="180" r="48" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="3 4"/>
+                      <!-- Undulating desert horizon lines -->
+                      <path d="M0 290 Q80 250 160 282 T320 265" stroke="#EA862B" stroke-width="1.6"/>
+                      <path d="M0 320 Q100 280 200 315 T320 298" stroke="#D4A853" stroke-opacity="0.6" stroke-width="1.2"/>
+                      <!-- Geometric Diamond & Monogram -->
+                      <polygon points="160,96 244,180 160,264 76,180" stroke="#D4A853" stroke-width="1.2"/>
+                      <text x="160" y="192" text-anchor="middle" fill="#F4E9D8" font-family="Shippori Mincho, serif" font-size="44" font-weight="700">DA</text>
+                      <!-- Data nodes -->
+                      <circle cx="160" cy="96" r="4" fill="#EA862B"/>
+                      <circle cx="244" cy="180" r="4" fill="#38BDF8"/>
+                      <circle cx="160" cy="264" r="4" fill="#D4A853"/>
+                      <circle cx="76" cy="180" r="4" fill="#38BDF8"/>
+                    </svg>
+                  </div>
+                  <div class="pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-sm">
+                    <span class="font-display font-semibold text-headline-sm text-dark-on-surface leading-none">Núcleo · 01</span>
+                    <span class="font-label text-label-sm text-dark-secondary leading-none">CDMX // SISTEMAS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Story & Interactive Craft Modules -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg lg:pl-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-dark-secondary">01 · PERFIL TÉCNICO</span>
+                <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight">
+                  Acerca de mí
+                </h2>
+              </div>
+
+              <p class="font-body text-body-lg text-dark-on-surface text-pretty">
+                Soy Daniella Arteaga, ingeniera en Ciencias de la Computación enfocada en sistemas distribuidos, inteligencia artificial aplicada y gráficos procedurales.
+              </p>
+
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Como quien cartografía dunas en movimiento, diseño software resiliente que responde en milisegundos, combinando rigor algorítmico en Rust y Python con interfaces inmersivas de alto impacto visual.
+              </p>
+
+              <!-- Interactive Skill Selectors -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-dark-on-surface">Selecciona un módulo técnico:</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Áreas técnicas de Daniella">
+                  <button type="button" data-skill="sistemas" class="skill-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md transition-transform duration-200 hover:-translate-y-0.5" aria-pressed="true">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dns</span>
+                    <span>Sistemas &amp; Backend</span>
+                  </button>
+                  <button type="button" data-skill="ia" class="skill-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-card text-dark-on-surface border border-dark-outline font-label text-label-md transition-transform duration-200 hover:-translate-y-0.5 hover:border-dark-secondary" aria-pressed="false">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">psychology</span>
+                    <span>IA &amp; Algoritmos</span>
+                  </button>
+                  <button type="button" data-skill="creativo" class="skill-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-card text-dark-on-surface border border-dark-outline font-label text-label-md transition-transform duration-200 hover:-translate-y-0.5 hover:border-dark-secondary" aria-pressed="false">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code_blocks</span>
+                    <span>Código Creativo</span>
+                  </button>
+                </div>
+                <p id="skill-detail-box" class="mt-gutter-xs p-gutter-md rounded-sm bg-dark-surface-card border border-dark-outline font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  APIs de alto rendimiento en Rust y Go, arquitecturas distribuidas tolerantes a fallos, indexación en PostgreSQL y telemetría en tiempo real.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROYECTOS — STAGGERED 3D TILT SPECIMEN GALLERY -->
+      <section id="proyectos" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-secondary">02 · REPOSITORIO DE SISTEMAS</span>
+            <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight">
+              Proyectos
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar proyectos">
+            <button data-filter="todos" aria-pressed="true" type="button" class="project-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md transition-colors">
+              <span>Todos</span>
+            </button>
+            <button data-filter="sistemas" aria-pressed="false" type="button" class="project-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-card text-dark-on-surface border border-dark-outline font-label text-label-md transition-colors hover:border-dark-secondary">
+              <span>Sistemas</span>
+            </button>
+            <button data-filter="ia" aria-pressed="false" type="button" class="project-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-card text-dark-on-surface border border-dark-outline font-label text-label-md transition-colors hover:border-dark-secondary">
+              <span>IA &amp; Datos</span>
+            </button>
+            <button data-filter="creativo" aria-pressed="false" type="button" class="project-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-card text-dark-on-surface border border-dark-outline font-label text-label-md transition-colors hover:border-dark-secondary">
+              <span>Código Creativo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+
+          <!-- Project 1: Procedural Topographic Mesh SVG -->
+          <article data-category="creativo" class="project-card tilt-card relative bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md dune-shadow">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" aria-label="Malla topográfica generativa de dunas">
+                  <path d="M0 175 Q105 90 210 155 T420 130" stroke="#EA862B" stroke-width="1.6"/>
+                  <path d="M0 150 Q115 65 220 135 T420 105" stroke="#EA862B" stroke-opacity="0.7" stroke-width="1.3"/>
+                  <path d="M0 125 Q125 45 230 115 T420 85" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.1"/>
+                  <path d="M0 200 Q95 125 205 180 T420 160" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.2"/>
+                  <path d="M70 240 L170 40 M150 240 L230 40 M230 240 L290 40 M310 240 L350 40" stroke="#2B2017" stroke-width="1"/>
+                  <circle cx="210" cy="155" r="4" fill="#38BDF8"/>
+                  <circle cx="105" cy="118" r="4" fill="#EA862B"/>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <p class="font-label text-label-sm text-dark-secondary">EXPEDIENTE 01 · CÓDIGO CREATIVO</p>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface">Erosión Procedural Engine</h3>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Motor gráfico en WebGL y GLSL que simula erosión eólica, dunas fractales y tormentas de partículas en tiempo real a 60 FPS.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-dark-outline flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-tertiary">WebGL · C++ / WASM</span>
+              <button type="button" data-project-id="0" class="open-project-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                <span>Ver arquitectura</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 2: Seismic Neural Spectrogram SVG -->
+          <article data-category="ia" class="project-card tilt-card md:mt-10 relative bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md dune-shadow">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" aria-label="Red neuronal y espectrograma de ondas sísmicas">
+                  <path d="M20 120 L70 120 L90 55 L115 185 L140 75 L165 160 L190 95 L215 145 L240 60 L265 180 L290 100 L315 135 L340 120 L400 120" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M20 120 Q110 85 210 120 T400 120" stroke="#EA862B" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="4 4"/>
+                  <circle cx="90" cy="55" r="4" fill="#EA862B"/>
+                  <circle cx="240" cy="60" r="4" fill="#EA862B"/>
+                  <circle cx="115" cy="185" r="4" fill="#D4A853"/>
+                  <circle cx="265" cy="180" r="4" fill="#D4A853"/>
+                  <rect x="40" y="24" width="340" height="192" stroke="#2B2017" stroke-width="1"/>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <p class="font-label text-label-sm text-dark-secondary">EXPEDIENTE 02 · IA &amp; DATOS</p>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface">SeismicNet Classifier</h3>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Red neuronal en PyTorch entrenada para detectar patrones sísmicos anómalos y clasificar espectros minerales en series temporales.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-dark-outline flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-tertiary">Python · PyTorch</span>
+              <button type="button" data-project-id="1" class="open-project-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                <span>Ver arquitectura</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 3: Distributed Node Graph SVG -->
+          <article data-category="sistemas" class="project-card tilt-card relative bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md dune-shadow">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" aria-label="Topología de nodos distribuidos e indexación">
+                  <line x1="210" y1="60" x2="110" y2="125" stroke="#523F2D" stroke-width="1.5"/>
+                  <line x1="210" y1="60" x2="310" y2="125" stroke="#523F2D" stroke-width="1.5"/>
+                  <line x1="110" y1="125" x2="70" y2="185" stroke="#EA862B" stroke-width="1.5"/>
+                  <line x1="110" y1="125" x2="160" y2="185" stroke="#38BDF8" stroke-width="1.5"/>
+                  <line x1="310" y1="125" x2="260" y2="185" stroke="#38BDF8" stroke-width="1.5"/>
+                  <line x1="310" y1="125" x2="350" y2="185" stroke="#EA862B" stroke-width="1.5"/>
+                  <circle cx="210" cy="60" r="14" fill="#1F1711" stroke="#EA862B" stroke-width="2"/>
+                  <circle cx="110" cy="125" r="11" fill="#1F1711" stroke="#38BDF8" stroke-width="1.8"/>
+                  <circle cx="310" cy="125" r="11" fill="#1F1711" stroke="#38BDF8" stroke-width="1.8"/>
+                  <circle cx="70" cy="185" r="8" fill="#EA862B"/>
+                  <circle cx="160" cy="185" r="8" fill="#D4A853"/>
+                  <circle cx="260" cy="185" r="8" fill="#D4A853"/>
+                  <circle cx="350" cy="185" r="8" fill="#EA862B"/>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <p class="font-label text-label-sm text-dark-secondary">EXPEDIENTE 03 · SISTEMAS</p>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface">BasaltDB Search</h3>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Motor de búsqueda distribuido e indexado en Rust capaz de consultar millones de registros científicos con latencia sub-milisegundo.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-dark-outline flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-tertiary">Rust · PostgreSQL</span>
+              <button type="button" data-project-id="2" class="open-project-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                <span>Ver arquitectura</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 4: Harmonic Wind Synthesizer SVG -->
+          <article data-category="creativo" class="project-card tilt-card md:mt-10 relative bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md dune-shadow">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" aria-label="Ondas armónicas del sintetizador procedural">
+                  <path d="M0 120 C70 40, 140 200, 210 120 C280 40, 350 200, 420 120" stroke="#EA862B" stroke-width="2"/>
+                  <path d="M0 120 C70 65, 140 175, 210 120 C280 65, 350 175, 420 120" stroke="#38BDF8" stroke-width="1.5"/>
+                  <path d="M0 120 C70 90, 140 150, 210 120 C280 90, 350 150, 420 120" stroke="#D4A853" stroke-width="1.2"/>
+                  <circle cx="210" cy="120" r="36" stroke="#523F2D" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="210" cy="120" r="5" fill="#38BDF8"/>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <p class="font-label text-label-sm text-dark-secondary">EXPEDIENTE 04 · CÓDIGO CREATIVO</p>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface">Sintetizador Eólico</h3>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Sintetizador de audio procedural en WebAssembly que transforma pulsos rítmicos y ruido eólico en paisajes sonoros generativos.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-dark-outline flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-tertiary">TypeScript · WebAudio</span>
+              <button type="button" data-project-id="3" class="open-project-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                <span>Ver arquitectura</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. EXPERIENCIA — SEISMIC SPICE-VEIN TIMELINE -->
+      <section id="experiencia" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="flex flex-col items-center text-center gap-gutter-xs mb-gutter-xl">
+          <span class="font-label text-label-sm text-dark-secondary">03 · TRAZADO DE EXPEDICIÓN</span>
+          <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight">
+            Experiencia
+          </h2>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+          <!-- Central Glowing Spice Conduit (Desktop) -->
+          <svg class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-24 h-full pointer-events-none" viewBox="0 0 100 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M50 0 C25 120, 75 220, 50 320 C25 420, 75 510, 50 600" stroke="#EA862B" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+          </svg>
+
+          <div class="flex flex-col gap-gutter-xl relative z-10">
+            <!-- Milestone 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+              <article class="md:col-span-5 bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow transition-transform duration-200 hover:-translate-y-1 hover:border-dark-primary">
+                <span class="font-label text-label-sm text-dark-tertiary">2024 — PRESENTE</span>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Laboratorio Semilla AI</h3>
+                <p class="font-label text-label-sm text-dark-secondary mt-gutter-xs">Ingeniera de Software Senior &amp; ML</p>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-sm text-pretty">
+                  Desarrollo de pipelines de visión por computadora, inferencia en tiempo real y microservicios escalables en Python y Rust.
+                </p>
+              </article>
+              <div class="hidden md:flex md:col-span-2 justify-center">
+                <div class="w-10 h-10 rounded-full bg-dark-primary-container border border-dark-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-dark-on-primary-container" aria-hidden="true">memory</span>
+                </div>
+              </div>
+              <div class="hidden md:block md:col-span-5"></div>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+              <div class="hidden md:block md:col-span-5"></div>
+              <div class="hidden md:flex md:col-span-2 justify-center">
+                <div class="w-10 h-10 rounded-full bg-dark-secondary-container border border-dark-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-dark-on-secondary-container" aria-hidden="true">hub</span>
+                </div>
+              </div>
+              <article class="md:col-span-5 bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow transition-transform duration-200 hover:-translate-y-1 hover:border-dark-secondary">
+                <span class="font-label text-label-sm text-dark-tertiary">2022 — 2024</span>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Nube Austral Tech</h3>
+                <p class="font-label text-label-sm text-dark-secondary mt-gutter-xs">Ingeniera Full-Stack &amp; Sistemas</p>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-sm text-pretty">
+                  Arquitectura de plataformas web de alta disponibilidad, motores de búsqueda y visualizaciones interactivas con WebGL.
+                </p>
+              </article>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+              <article class="md:col-span-5 bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow transition-transform duration-200 hover:-translate-y-1 hover:border-dark-tertiary">
+                <span class="font-label text-label-sm text-dark-tertiary">2020 — 2022</span>
+                <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Centro de Cómputo Visual</h3>
+                <p class="font-label text-label-sm text-dark-secondary mt-gutter-xs">Investigadora en Gráficos &amp; Algoritmos</p>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-sm text-pretty">
+                  Investigación en simulación procedural de terrenos, shaders GLSL y optimización de mallas 3D en tiempo real.
+                </p>
+              </article>
+              <div class="hidden md:flex md:col-span-2 justify-center">
+                <div class="w-10 h-10 rounded-full bg-dark-tertiary-container border border-dark-tertiary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-dark-on-tertiary-container" aria-hidden="true">deployed_code</span>
+                </div>
+              </div>
+              <div class="hidden md:block md:col-span-5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. LABORATORIO INTERACTIVO — SIMULADOR DE DUNAS EN VIVO -->
+      <section id="laboratorio" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span class="font-label text-label-sm text-dark-secondary">03B · CÓDIGO GENERATIVO EN VIVO</span>
+            <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight mt-gutter-xs">
+              Laboratorio
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty">
+            Ajusta los parámetros físicos en tiempo real. Cada cambio recalcula la simulación del lienzo y altera el viento y las dunas de fondo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch bg-dark-surface-low border border-dark-outline rounded-sm p-gutter-lg md:p-gutter-xl dune-shadow-lg">
+          <!-- Left: Live Generative Canvas -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="relative w-full h-80 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden">
+              <canvas id="lab-dune-canvas" class="w-full h-full block" aria-label="Simulador interactivo de ondas y partículas del desierto"></canvas>
+              <div class="absolute top-3 left-3 px-gutter-sm py-1 rounded-sm bg-dark-surface/85 border border-dark-outline font-label text-label-sm text-dark-secondary flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-dark-secondary animate-pulse"></span>
+                <span id="lab-telemetry">Viento: 1.0x · Onda: 1.0x · Nodos: 36</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Sliders -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="slider-wind" class="font-label text-label-md text-dark-on-surface">Velocidad del viento</label>
+                  <span id="val-wind" class="font-label text-label-sm text-dark-primary">1.0x</span>
+                </div>
+                <input id="slider-wind" type="range" min="0.2" max="3.0" step="0.1" value="1.0" class="w-full accent-[#EA862B] cursor-pointer">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="slider-freq" class="font-label text-label-md text-dark-on-surface">Frecuencia de duna</label>
+                  <span id="val-freq" class="font-label text-label-sm text-dark-secondary">1.0x</span>
+                </div>
+                <input id="slider-freq" type="range" min="0.4" max="2.6" step="0.1" value="1.0" class="w-full accent-[#38BDF8] cursor-pointer">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="slider-density" class="font-label text-label-md text-dark-on-surface">Densidad de partículas</label>
+                  <span id="val-density" class="font-label text-label-sm text-dark-tertiary">36</span>
+                </div>
+                <input id="slider-density" type="range" min="12" max="90" step="6" value="36" class="w-full accent-[#D4A853] cursor-pointer">
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-dark-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button id="lab-reset-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface border border-dark-outline text-dark-on-surface font-label text-label-md hover:border-dark-primary transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                <span>Reiniciar</span>
+              </button>
+              <button id="lab-pulse-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-secondary-container border border-dark-secondary text-dark-on-secondary-container font-label text-label-md hover:bg-dark-secondary hover:text-dark-on-secondary transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radar</span>
+                <span>Atraer leviatanes</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4C. STACK & INVESTIGACIÓN — ARQUITECTURA TÉCNICA -->
+      <section id="stack" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span class="font-label text-label-sm text-dark-secondary">03C · INFRAESTRUCTURA &amp; PUBLICACIONES</span>
+            <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight mt-gutter-xs">
+              Stack &amp; Investigación
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty">
+            Herramientas de bajo nivel, aprendizaje profundo y notas técnicas aplicadas a sistemas de alta concurrencia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-primary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-primary">SISTEMAS · CONCURRENCIA</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">terminal</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Rust &amp; Tokio</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Motores de indexación sin recolección de basura, servidores gRPC y estructuras lock-free de baja latencia.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              Benchmark: 140k req/s · P99 &lt; 2.1ms
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-secondary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-secondary">IA · SERIES TEMPORALES</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">neurology</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Python &amp; PyTorch</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Transformers ligeros para detección de anomalías sísmicas, cuantización INT8 y despliegue en ONNX Runtime.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              Paper 2025 · F1-Score 0.964
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-tertiary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-tertiary">GRÁFICOS · SHADERS</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">deployed_code</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">WebGL2 &amp; GLSL</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Simulación procedural de erosión eólica, raymarching de dunas y sistemas de partículas por GPU en el navegador.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              60 FPS estables · 100k partículas
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-primary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-primary">CÓMPUTO NATIVO</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">memory</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">C++ &amp; WebAssembly</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Compilación de DSP de audio y simuladores físicos deterministas para ejecución segura en web y edge.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              Binario &lt; 180 KB · SIMD activado
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-secondary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-secondary">DATOS · CONSENSO</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">database</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">PostgreSQL &amp; Raft</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Particionamiento geoespacial, índices GiST/GIN y replicación tolerante a fallos en clústeres distribuidos.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              Open Source · +420 estrellas
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow hover:border-dark-tertiary transition-colors flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-tertiary">INVESTIGACIÓN ABIERTA</span>
+                <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">article</span>
+              </div>
+              <h3 class="font-headline font-semibold text-headline-sm text-dark-on-surface mt-gutter-xs">Notas de Arquitectura</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+                Artículos técnicos sobre ruido de Perlin anisotrópico, grafos de dependencias y visualización científica.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-dark-outline font-label text-label-sm text-dark-tertiary">
+              6 publicaciones técnicas · MIT
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. CONTACTO — CANAL DIRECTO -->
+      <section id="contacto" class="max-w-6xl mx-auto px-gutter-lg py-section reveal-on-scroll">
+        <div class="bg-dark-surface-low border border-dark-outline rounded-sm p-gutter-xl md:p-12 dune-shadow-lg relative overflow-hidden">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm text-dark-secondary">04 · CANAL DIRECTO</span>
+              <h2 class="font-display font-bold text-display-md-mobile md:text-display-md text-dark-primary leading-tight">
+                Contacto
+              </h2>
+              <p class="font-body text-body-lg text-dark-on-surface text-pretty">
+                ¿Construimos un sistema fuera de lo común? Escribe tu nombre y observa cómo se sella tu transmisión en tiempo real.
+              </p>
+
+              <!-- Live Signature Seal Preview -->
+              <div class="p-gutter-md rounded-sm bg-dark-surface-card border border-dashed border-dark-primary flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant block">Emisor autorizado:</span>
+                  <span id="live-signature" class="font-display font-bold text-headline-md text-dark-primary block mt-1">Tu firma aquí...</span>
+                </div>
+                <div class="w-12 h-12 rounded-sm bg-dark-secondary-container border border-dark-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px] text-dark-on-secondary-container" aria-hidden="true">verified</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">mail</span>
+                  <span class="font-label text-label-md">hola@daniellaarteaga.studio</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">location_on</span>
+                  <span class="font-label text-label-md">Ciudad de México · Remoto</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="contact-form" class="flex flex-col gap-gutter-md bg-dark-surface-card border border-dark-outline rounded-sm p-gutter-lg dune-shadow">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="w-full flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-dark-on-surface">Tu nombre</span>
+                    <input id="contact-name" type="text" required placeholder="Ej. Sofía Mendoza" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-dark-surface border border-dark-outline font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                  </label>
+
+                  <label class="w-full flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-dark-on-surface">Correo electrónico</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                      <input id="contact-email" type="email" required placeholder="hola@estudio.dev" inputmode="email" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-dark-surface border border-dark-outline font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                    </div>
+                  </label>
+                </div>
+
+                <label class="w-full flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-dark-on-surface">Mensaje de transmisión</span>
+                  <textarea id="contact-message" rows="4" required placeholder="Cuéntame sobre el sistema o proyecto que quieres construir..." class="w-full px-gutter-md py-gutter-sm rounded-sm bg-dark-surface border border-dark-outline font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <p id="form-feedback" class="font-label text-label-sm text-dark-secondary" role="status" aria-live="polite"></p>
+                  <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-lg font-medium transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                    <span>Enviar transmisión</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="relative z-20 border-t border-dark-outline bg-dark-surface-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-display font-semibold text-headline-sm text-dark-primary">Daniella Arteaga · Códice del Desierto</p>
+        <p class="font-label text-label-sm text-dark-on-surface-variant">Ciencias de la Computación · Código &amp; Geometría · 2026</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Project Architecture Modal -->
+  <dialog id="project-modal" aria-labelledby="modal-project-title" aria-describedby="modal-project-subtitle modal-project-body" class="w-full max-w-2xl rounded-sm bg-dark-surface-card border border-dark-primary p-gutter-xl text-dark-on-surface shadow-2xl backdrop:bg-dark-scrim/70 m-auto">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-dark-outline">
+      <div>
+        <p id="modal-project-subtitle" class="font-label text-label-sm text-dark-secondary">EXPEDIENTE 01</p>
+        <h2 id="modal-project-title" class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-on-surface mt-gutter-xs">Proyecto</h2>
+      </div>
+      <button id="close-modal-btn" type="button" aria-label="Cerrar diálogo" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-dark-surface-low text-dark-on-surface border border-dark-outline hover:border-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-gutter-lg flex flex-col gap-gutter-md">
+      <div id="modal-project-visual" class="w-full h-56 rounded-sm border border-dark-outline bg-dark-surface overflow-hidden"></div>
+      <p id="modal-project-body" class="font-body text-body-lg text-dark-on-surface-variant text-pretty"></p>
+      <p id="modal-project-meta" class="font-label text-label-sm text-dark-tertiary"></p>
+    </div>
+    <footer class="pt-gutter-md border-t border-dark-outline flex justify-end">
+      <button id="modal-done-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md font-medium">
+        Cerrar expediente
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Ambient Desert Wind + Gliding Reactive Sandworms Canvas
+      const canvas = document.getElementById('spice-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      let windSpeedMul = 1.0;
+      let duneFreqMul = 1.0;
+      let particleDensity = 36;
+      let lastPulseTarget = { x: width * 0.5, y: height * 0.5, energy: 0 };
+
+      const spiceColors = ['rgba(234, 134, 43, 0.55)', 'rgba(212, 168, 83, 0.45)', 'rgba(56, 189, 248, 0.35)'];
+      function createParticle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.4 + Math.random() * 2.4,
+          vx: 0.35 + Math.random() * 0.7,
+          vy: -0.2 + Math.random() * 0.4,
+          color: spiceColors[Math.floor(Math.random() * spiceColors.length)]
+        };
+      }
+      const particles = Array.from({ length: 90 }, createParticle);
+
+      // Two colossal segmented sand-leviathans gliding across the background and reacting to pulses
+      const worms = [
+        { x: width * 0.25, baseY: height * 0.74, speed: 1.15, amp: 26, freq: 0.012, segs: 26, maxR: 22, dir: 1 },
+        { x: width * 0.78, baseY: height * 0.34, speed: -0.85, amp: 18, freq: 0.015, segs: 20, maxR: 15, dir: -1 }
+      ];
+
+      let tick = 0;
+      function drawBackground() {
+        tick += 0.03 * windSpeedMul;
+        ctx.clearRect(0, 0, width, height);
+
+        if (lastPulseTarget.energy > 0.005) {
+          lastPulseTarget.energy *= 0.985;
+        } else {
+          lastPulseTarget.energy = 0;
+        }
+
+        // Draw gliding segmented sandworms
+        for (const w of worms) {
+          if (!reducedMotion) {
+            const boost = 1 + lastPulseTarget.energy * 2.2;
+            w.x += w.speed * windSpeedMul * boost;
+            if (lastPulseTarget.energy > 0.05) {
+              w.baseY += (lastPulseTarget.y - w.baseY) * 0.025 * lastPulseTarget.energy;
+            }
+            if (w.dir > 0 && w.x > width + 320) w.x = -320;
+            if (w.dir < 0 && w.x < -320) w.x = width + 320;
+          }
+
+          for (let i = w.segs - 1; i >= 0; i--) {
+            const t = i / w.segs;
+            const segX = w.x - w.dir * i * (w.maxR * 0.85);
+            const segY = w.baseY + Math.sin(segX * w.freq * duneFreqMul + tick) * w.amp;
+            const radius = w.maxR * (1 - t * 0.72);
+
+            ctx.beginPath();
+            ctx.arc(segX, segY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = i === 0 ? 'rgba(43, 32, 23, 0.58)' : 'rgba(31, 23, 17, 0.44)';
+            ctx.fill();
+            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = i % 3 === 0 ? 'rgba(234, 134, 43, 0.36)' : 'rgba(82, 63, 45, 0.35)';
+            ctx.stroke();
+
+            if (i === 0) {
+              // Glowing sensor ring at head that flares on seismic pulse
+              ctx.beginPath();
+              ctx.arc(segX, segY, radius * (0.45 + lastPulseTarget.energy * 0.35), 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${0.45 + lastPulseTarget.energy * 0.5})`;
+              ctx.lineWidth = 1.5 + lastPulseTarget.energy * 1.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw drifting sand & spice particles up to particleDensity
+        const activeCount = Math.min(particleDensity, particles.length);
+        for (let idx = 0; idx < activeCount; idx++) {
+          const p = particles[idx];
+          if (!reducedMotion) {
+            p.x += p.vx * windSpeedMul;
+            p.y += p.vy + Math.sin(p.x * 0.01 * duneFreqMul) * 0.25;
+            if (p.x > width + 12) p.x = -12;
+            if (p.y > height + 12) p.y = -12;
+            if (p.y < -12) p.y = height + 12;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        if (!reducedMotion) requestAnimationFrame(drawBackground);
+      }
+      drawBackground();
+
+      // 1b. Live Hero Procedural Dune Horizon Canvas
+      const heroCanvas = document.getElementById('hero-dune-canvas');
+      if (heroCanvas) {
+        const hctx = heroCanvas.getContext('2d');
+        const hw = heroCanvas.width = 360;
+        const hh = heroCanvas.height = 420;
+        let hTick = 0;
+
+        function drawHeroDunes() {
+          hTick += 0.018 * windSpeedMul;
+          hctx.clearRect(0, 0, hw, hh);
+
+          // Twin moons
+          hctx.beginPath();
+          hctx.arc(245, 92, 32, 0, Math.PI * 2);
+          hctx.strokeStyle = 'rgba(212, 168, 83, 0.55)';
+          hctx.lineWidth = 1.5;
+          hctx.stroke();
+
+          hctx.beginPath();
+          hctx.arc(195, 130, 14, 0, Math.PI * 2);
+          hctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+          hctx.lineWidth = 1.2;
+          hctx.stroke();
+
+          // Procedural undulating dune ridges
+          const layers = [
+            { y: 225, amp: 24, freq: 0.014, phase: 0, fill: '#17110C', stroke: '#D4A853' },
+            { y: 270, amp: 28, freq: 0.016, phase: 1.4, fill: '#1F1711', stroke: '#EA862B' },
+            { y: 320, amp: 22, freq: 0.02, phase: 2.8, fill: '#2B2017', stroke: '#38BDF8' },
+            { y: 365, amp: 16, freq: 0.018, phase: 4.1, fill: '#0F0B08', stroke: '#EA862B' }
+          ];
+          for (const l of layers) {
+            hctx.beginPath();
+            hctx.moveTo(0, hh);
+            for (let x = 0; x <= hw; x += 6) {
+              const y = l.y + Math.sin(x * l.freq * duneFreqMul + hTick + l.phase) * l.amp;
+              hctx.lineTo(x, y);
+            }
+            hctx.lineTo(hw, hh);
+            hctx.closePath();
+            hctx.fillStyle = l.fill;
+            hctx.fill();
+
+            hctx.beginPath();
+            for (let x = 0; x <= hw; x += 6) {
+              const y = l.y + Math.sin(x * l.freq * duneFreqMul + hTick + l.phase) * l.amp;
+              if (x === 0) hctx.moveTo(x, y);
+              else hctx.lineTo(x, y);
+            }
+            hctx.strokeStyle = l.stroke;
+            hctx.lineWidth = 1.4;
+            hctx.stroke();
+          }
+
+          if (!reducedMotion) requestAnimationFrame(drawHeroDunes);
+        }
+        drawHeroDunes();
+      }
+
+      // 1c. Live Laboratorio Generative Wave Simulator Canvas & Sliders
+      const labCanvas = document.getElementById('lab-dune-canvas');
+      const sliderWind = document.getElementById('slider-wind');
+      const sliderFreq = document.getElementById('slider-freq');
+      const sliderDensity = document.getElementById('slider-density');
+      const valWind = document.getElementById('val-wind');
+      const valFreq = document.getElementById('val-freq');
+      const valDensity = document.getElementById('val-density');
+      const labTelemetry = document.getElementById('lab-telemetry');
+      const labResetBtn = document.getElementById('lab-reset-btn');
+      const labPulseBtn = document.getElementById('lab-pulse-btn');
+
+      function syncLabControls() {
+        windSpeedMul = parseFloat(sliderWind?.value || '1.0');
+        duneFreqMul = parseFloat(sliderFreq?.value || '1.0');
+        particleDensity = parseInt(sliderDensity?.value || '36', 10);
+        if (valWind) valWind.textContent = `${windSpeedMul.toFixed(1)}x`;
+        if (valFreq) valFreq.textContent = `${duneFreqMul.toFixed(1)}x`;
+        if (valDensity) valDensity.textContent = String(particleDensity);
+        if (labTelemetry) {
+          labTelemetry.textContent = `Viento: ${windSpeedMul.toFixed(1)}x · Onda: ${duneFreqMul.toFixed(1)}x · Nodos: ${particleDensity}`;
+        }
+      }
+
+      [sliderWind, sliderFreq, sliderDensity].forEach((el) => {
+        if (el) el.addEventListener('input', syncLabControls);
+      });
+
+      if (labResetBtn) {
+        labResetBtn.addEventListener('click', () => {
+          if (sliderWind) sliderWind.value = '1.0';
+          if (sliderFreq) sliderFreq.value = '1.0';
+          if (sliderDensity) sliderDensity.value = '36';
+          syncLabControls();
+        });
+      }
+
+      if (labCanvas) {
+        const lctx = labCanvas.getContext('2d');
+        const lw = labCanvas.width = 640;
+        const lh = labCanvas.height = 320;
+        let lTick = 0;
+
+        function drawLabSimulation() {
+          lTick += 0.03 * windSpeedMul;
+          lctx.clearRect(0, 0, lw, lh);
+
+          // Subtle coordinate grid
+          lctx.strokeStyle = 'rgba(82, 63, 45, 0.25)';
+          lctx.lineWidth = 1;
+          for (let gx = 40; gx < lw; gx += 40) {
+            lctx.beginPath();
+            lctx.moveTo(gx, 0);
+            lctx.lineTo(gx, lh);
+            lctx.stroke();
+          }
+          for (let gy = 40; gy < lh; gy += 40) {
+            lctx.beginPath();
+            lctx.moveTo(0, gy);
+            lctx.lineTo(lw, gy);
+            lctx.stroke();
+          }
+
+          // Multi-harmonic interference waves
+          const waves = [
+            { y: lh * 0.42, amp: 28, freq: 0.014, phase: 0, color: '#EA862B' },
+            { y: lh * 0.56, amp: 22, freq: 0.02, phase: 1.5, color: '#38BDF8' },
+            { y: lh * 0.7, amp: 18, freq: 0.016, phase: 3.1, color: '#D4A853' }
+          ];
+          for (const w of waves) {
+            lctx.beginPath();
+            for (let x = 0; x <= lw; x += 6) {
+              const y = w.y + Math.sin(x * w.freq * duneFreqMul + lTick + w.phase) * w.amp;
+              if (x === 0) lctx.moveTo(x, y);
+              else lctx.lineTo(x, y);
+            }
+            lctx.strokeStyle = w.color;
+            lctx.lineWidth = 2;
+            lctx.stroke();
+          }
+
+          // Sampled telemetry nodes along primary wave
+          const step = Math.max(18, Math.floor(lw / (particleDensity * 0.45)));
+          for (let x = 20; x < lw; x += step) {
+            const y = lh * 0.56 + Math.sin(x * 0.02 * duneFreqMul + lTick + 1.5) * 22;
+            lctx.beginPath();
+            lctx.arc(x, y, 3, 0, Math.PI * 2);
+            lctx.fillStyle = '#F4E9D8';
+            lctx.fill();
+          }
+
+          if (!reducedMotion) requestAnimationFrame(drawLabSimulation);
+        }
+        drawLabSimulation();
+      }
+
+      // 2. Multi-Layer Parallax (Scroll + Mouse)
+      const parallaxItems = document.querySelectorAll('.parallax-item');
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 24;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 24;
+      });
+      function updateParallax() {
+        const sy = window.scrollY;
+        parallaxItems.forEach((el) => {
+          const speed = parseFloat(el.dataset.parallaxSpeed || '0.1');
+          el.style.transform = `translate3d(${mouseX * speed * 1.8}px, ${sy * speed + mouseY * speed * 1.8}px, 0)`;
+        });
+        if (!reducedMotion) requestAnimationFrame(updateParallax);
+      }
+      if (!reducedMotion) updateParallax();
+
+      // 3. Interactive Seismic Pulse Mode (Attracts background sandworms)
+      const thumperBtn = document.getElementById('thumper-mode-btn');
+      const thumperLabel = document.getElementById('thumper-btn-label');
+      const thumperLayer = document.getElementById('thumper-layer');
+      const spiceBurstBtn = document.getElementById('spice-burst-btn');
+      const rootEl = document.getElementById('arrakis-root');
+      let thumperActive = false;
+      let pulseCount = 0;
+
+      function triggerSeismicPulse(x, y) {
+        pulseCount++;
+        const countEl = document.getElementById('pulse-count');
+        if (countEl) countEl.textContent = String(pulseCount);
+
+        // Attract background sandworms toward pulse coordinates
+        lastPulseTarget = { x, y, energy: 1.0 };
+
+        const ring = document.createElement('div');
+        ring.style.position = 'absolute';
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        ring.style.width = '90px';
+        ring.style.height = '90px';
+        ring.style.borderRadius = '9999px';
+        ring.style.border = `2px solid ${pulseCount % 2 === 0 ? '#38BDF8' : '#EA862B'}`;
+        ring.style.animation = 'thumperRipple 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards';
+        thumperLayer.appendChild(ring);
+        setTimeout(() => ring.remove(), 900);
+
+        if (!reducedMotion) {
+          rootEl.classList.remove('seismic-active');
+          void rootEl.offsetWidth;
+          rootEl.classList.add('seismic-active');
+        }
+      }
+
+      thumperBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        thumperActive = !thumperActive;
+        thumperBtn.setAttribute('aria-pressed', String(thumperActive));
+        if (thumperActive) {
+          thumperBtn.classList.add('bg-dark-secondary', 'text-dark-on-secondary');
+          thumperBtn.classList.remove('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+          const rect = thumperBtn.getBoundingClientRect();
+          triggerSeismicPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else {
+          thumperBtn.classList.remove('bg-dark-secondary', 'text-dark-on-secondary');
+          thumperBtn.classList.add('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+        }
+        thumperLabel.innerHTML = thumperActive
+          ? `Pulso Activo (<span id="pulse-count">${pulseCount}</span>)`
+          : `Activar Pulso (<span id="pulse-count">${pulseCount}</span>)`;
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!thumperActive) return;
+        if (e.target.closest('button, a, input, textarea, dialog')) return;
+        triggerSeismicPulse(e.clientX, e.clientY);
+      });
+
+      if (labPulseBtn) {
+        labPulseBtn.addEventListener('click', () => {
+          const rect = labCanvas ? labCanvas.getBoundingClientRect() : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.5, width: 0, height: 0 };
+          triggerSeismicPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+      }
+
+      spiceBurstBtn.addEventListener('click', () => {
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            triggerSeismicPulse(
+              window.innerWidth * (0.25 + Math.random() * 0.5),
+              window.innerHeight * (0.25 + Math.random() * 0.5)
+            );
+          }, i * 110);
+        }
+      });
+
+      // 4. Interactive Skill Chips
+      const skillDetails = {
+        sistemas: 'APIs de alto rendimiento en Rust y Go, arquitecturas distribuidas tolerantes a fallos, indexación en PostgreSQL y telemetría en tiempo real.',
+        ia: 'Redes neuronales en PyTorch, visión por computadora, procesamiento de series temporales sísmicas y pipelines de inferencia optimizados.',
+        creativo: 'Motores gráficos en WebGL y GLSL, simulación procedural de terrenos, sistemas de partículas y audio generativo en WebAssembly.'
+      };
+      const skillChips = document.querySelectorAll('.skill-chip');
+      const skillBox = document.getElementById('skill-detail-box');
+      skillChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          skillChips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+            c.classList.add('bg-dark-surface-card', 'text-dark-on-surface', 'border-dark-outline');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          chip.classList.remove('bg-dark-surface-card', 'text-dark-on-surface', 'border-dark-outline');
+          skillBox.textContent = skillDetails[chip.dataset.skill] || '';
+        });
+      });
+
+      // 5. Project Filtering & 3D Card Tilt
+      const filterBtns = document.querySelectorAll('.project-filter');
+      const projectCards = document.querySelectorAll('.project-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+            b.classList.add('bg-dark-surface-card', 'text-dark-on-surface', 'border-dark-outline');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          btn.classList.remove('bg-dark-surface-card', 'text-dark-on-surface', 'border-dark-outline');
+
+          projectCards.forEach((card) => {
+            card.hidden = !(filter === 'todos' || card.dataset.category === filter);
+          });
+        });
+      });
+
+      if (!reducedMotion) {
+        projectCards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      // 6. Project Modal Lightbox (clones procedural SVG from card)
+      const projectsData = [
+        {
+          subtitle: 'EXPEDIENTE 01 · CÓDIGO CREATIVO',
+          title: 'Erosión Procedural Engine',
+          body: 'Motor de renderizado en WebGL2 y C++ compilado a WebAssembly que simula erosión eólica, dunas fractales y campos vectoriales de partículas a 60 FPS.',
+          meta: 'Stack: WebGL2 · GLSL · C++ / WebAssembly'
+        },
+        {
+          subtitle: 'EXPEDIENTE 02 · IA & DATOS',
+          title: 'SeismicNet Classifier',
+          body: 'Arquitectura de deep learning en PyTorch con atención temporal para detectar anomalías sísmicas y clasificar espectros minerales en tiempo real.',
+          meta: 'Stack: Python · PyTorch · FastAPI · Docker'
+        },
+        {
+          subtitle: 'EXPEDIENTE 03 · SISTEMAS',
+          title: 'BasaltDB Search',
+          body: 'Motor de búsqueda distribuido escrito en Rust con índices invertidos compactos y replicación tolerante a particiones sobre PostgreSQL.',
+          meta: 'Stack: Rust · Tokio · PostgreSQL · gRPC'
+        },
+        {
+          subtitle: 'EXPEDIENTE 04 · CÓDIGO CREATIVO',
+          title: 'Sintetizador Eólico',
+          body: 'Sintetizador modular en el navegador basado en AudioWorklet y WebAssembly que convierte pulsos sísmicos en texturas sonoras generativas.',
+          meta: 'Stack: TypeScript · WebAudio API · Rust WASM'
+        }
+      ];
+
+      const modal = document.getElementById('project-modal');
+      const modalVisual = document.getElementById('modal-project-visual');
+      document.querySelectorAll('.open-project-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.projectId);
+          const item = projectsData[idx];
+          if (!item) return;
+          document.getElementById('modal-project-subtitle').textContent = item.subtitle;
+          document.getElementById('modal-project-title').textContent = item.title;
+          document.getElementById('modal-project-body').textContent = item.body;
+          document.getElementById('modal-project-meta').textContent = item.meta;
+
+          const cardSvg = projectCards[idx]?.querySelector('svg');
+          modalVisual.innerHTML = '';
+          if (cardSvg) modalVisual.appendChild(cardSvg.cloneNode(true));
+          modal.showModal();
+        });
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', () => modal.close());
+      document.getElementById('modal-done-btn').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+
+      // 7. Live Signature & Form Feedback
+      const nameInput = document.getElementById('contact-name');
+      const liveSignature = document.getElementById('live-signature');
+      nameInput.addEventListener('input', () => {
+        liveSignature.textContent = nameInput.value.trim() || 'Tu firma aquí...';
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = nameInput.value.trim() || 'Viajero';
+        formFeedback.textContent = `Transmisión sellada para ${sender}. Respuesta en camino.`;
+        triggerSeismicPulse(window.innerWidth * 0.5, window.innerHeight * 0.7);
+        contactForm.reset();
+        liveSignature.textContent = 'Tu firma aquí...';
+      });
+    })();
+  </script>
+</body>
+</html>
