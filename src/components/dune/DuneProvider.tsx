@@ -22,6 +22,12 @@ export type SimState = {
   params: DuneParams;
   pulse: { x: number; y: number; energy: number };
   reduced: boolean;
+  /** Scroll speed, 0..2.5. Raised by <ScrollEffects>, decayed by the ambient canvas. */
+  scrollBoost: number;
+  /** Raise the scroll boost to at least `v` (clamped to 2.5). */
+  kick: (v: number) => void;
+  /** Per-frame decay of the scroll boost and the pulse energy (`dt` = frames @60fps). */
+  decay: (dt: number) => void;
 };
 
 type Ripple = { id: number; x: number; y: number; tone: "primary" | "secondary" };
@@ -32,7 +38,6 @@ type DuneContextValue = {
   params: DuneParams;
   setParams: (next: Partial<DuneParams>) => void;
   resetParams: () => void;
-  pulseCount: number;
   pulseMode: boolean;
   togglePulseMode: (origin?: { x: number; y: number }) => void;
   triggerPulse: (x: number, y: number) => void;
@@ -46,18 +51,30 @@ export function useDune() {
   return ctx;
 }
 
-export function DuneProvider({ children }: { children: ReactNode }) {
-  const sim = useRef<SimState>({
+function createSim(): SimState {
+  const state: SimState = {
     params: DEFAULT_PARAMS,
     pulse: { x: 0, y: 0, energy: 0 },
     reduced: false,
-  });
+    scrollBoost: 0,
+    kick: (v) => {
+      state.scrollBoost = Math.min(2.5, Math.max(state.scrollBoost, v));
+    },
+    decay: (dt) => {
+      state.scrollBoost = state.scrollBoost > 0.01 ? state.scrollBoost * Math.pow(0.94, dt) : 0;
+      state.pulse.energy = state.pulse.energy > 0.005 ? state.pulse.energy * Math.pow(0.985, dt) : 0;
+    },
+  };
+  return state;
+}
+
+export function DuneProvider({ children }: { children: ReactNode }) {
+  const sim = useRef<SimState>(createSim());
   const rootRef = useRef<HTMLDivElement>(null);
   const rippleId = useRef(0);
   const pulseTotal = useRef(0);
 
   const [params, setParamsState] = useState<DuneParams>(DEFAULT_PARAMS);
-  const [pulseCount, setPulseCount] = useState(0);
   const [pulseMode, setPulseMode] = useState(false);
   const [ripples, setRipples] = useState<Ripple[]>([]);
 
@@ -86,7 +103,6 @@ export function DuneProvider({ children }: { children: ReactNode }) {
     const id = ++rippleId.current;
     pulseTotal.current += 1;
     const tone = pulseTotal.current % 2 === 0 ? "secondary" : "primary";
-    setPulseCount(pulseTotal.current);
     setRipples((list) => [...list, { id, x, y, tone }]);
     window.setTimeout(
       () => setRipples((list) => list.filter((r) => r.id !== id)),
@@ -128,12 +144,11 @@ export function DuneProvider({ children }: { children: ReactNode }) {
       params,
       setParams,
       resetParams,
-      pulseCount,
       pulseMode,
       togglePulseMode,
       triggerPulse,
     }),
-    [params, setParams, resetParams, pulseCount, pulseMode, togglePulseMode, triggerPulse],
+    [params, setParams, resetParams, pulseMode, togglePulseMode, triggerPulse],
   );
 
   return (
@@ -160,13 +175,15 @@ export function DuneProvider({ children }: { children: ReactNode }) {
 /**
  * Wrapper that shakes on every seismic pulse. Keep `position: fixed` layers
  * outside of it: a transformed ancestor would make them jump while it shakes.
+ * It has an explicit z-index so it is always one stacking context (a transform
+ * would otherwise create one mid-animation and push the content below the canvas).
  */
 export function ShakeRoot({ children }: { children: ReactNode }) {
   const { shakeRef } = useDune();
   return (
     <div
       ref={shakeRef}
-      className="relative flex min-h-screen flex-col"
+      className="relative z-20 flex min-h-screen flex-col"
       onAnimationEnd={(e) => e.currentTarget.classList.remove("animate-seismic")}
     >
       {children}

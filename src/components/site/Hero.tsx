@@ -1,5 +1,7 @@
 import { ArrowDown, Braces, Sunset, Waves } from "lucide-react";
 import { HeroCanvas } from "@/components/dune/HeroCanvas";
+import { RevealSection } from "./RevealSection";
+import { revealItem } from "./reveal";
 import { SeismicButton } from "./SeismicButton";
 import type { Content } from "@/content";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
@@ -20,13 +22,13 @@ export function Hero({
   const first = parts.join(" ");
 
   return (
-    <section
+    <RevealSection
       id="inicio"
       className="relative mx-auto max-w-6xl px-gutter-md pb-section pt-gutter-xl md:px-gutter-lg"
     >
       <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
         <div className="relative flex flex-col items-start gap-gutter-md lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-gutter-md">
+          <div className="flex flex-wrap items-center gap-gutter-md" {...revealItem()}>
             {hero.badge ? (
               <div className="inline-flex items-center gap-gutter-sm rounded-sm border border-primary bg-primary-container px-gutter-md py-gutter-xs text-on-primary-container">
                 <Sunset size={16} aria-hidden="true" />
@@ -41,7 +43,7 @@ export function Hero({
             </span>
           </div>
 
-          <div className="relative w-full">
+          <div className="relative w-full" {...revealItem()}>
             <h1 className="text-balance font-display text-display-lg-mobile font-bold leading-none text-on-surface md:text-display-lg">
               {first}
               {last ? (
@@ -76,18 +78,24 @@ export function Hero({
           </div>
 
           {hero.role ? (
-            <p className="text-balance font-headline text-headline-md font-semibold text-tertiary">
+            <p
+              {...revealItem()}
+              className="text-balance font-headline text-headline-md font-semibold text-tertiary"
+            >
               {hero.role}
             </p>
           ) : null}
 
           {hero.intro ? (
-            <p className="max-w-prose text-pretty font-body text-body-lg text-on-surface-variant">
+            <p
+              {...revealItem()}
+              className="max-w-prose text-pretty font-body text-body-lg text-on-surface-variant"
+            >
               {hero.intro}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm" {...revealItem()}>
             <a
               href="#proyectos"
               className="inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-primary bg-primary px-gutter-lg py-gutter-md font-label text-label-lg font-medium text-on-primary transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -101,7 +109,10 @@ export function Hero({
           </div>
         </div>
 
-        <div className="relative flex items-center justify-center py-gutter-lg lg:col-span-6">
+        <div
+          {...revealItem()}
+          className="relative flex items-center justify-center py-gutter-lg lg:col-span-6"
+        >
           <svg
             className="pointer-events-none absolute h-[340px] w-[340px] animate-astrolabe text-outline md:h-[460px] md:w-[460px]"
             viewBox="0 0 400 400"
@@ -159,6 +170,6 @@ export function Hero({
           </div>
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

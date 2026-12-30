@@ -1,5 +1,9 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Contour } from "./Contour";
 import { ContactForm } from "./ContactForm";
+import { DecodedHeading } from "./DecodedHeading";
+import { RevealSection } from "./RevealSection";
+import { revealItem } from "./reveal";
 import type { Content } from "@/content";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -22,14 +26,16 @@ export function Contact({
   ].filter((profile) => profile.href);
 
   return (
-    <section id="contacto" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
-      <div className="relative overflow-hidden rounded-sm border border-outline bg-surface-low p-gutter-lg shadow-dune-lg md:p-12">
+    <RevealSection id="contacto" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
+      <div {...revealItem()} className="relative overflow-hidden rounded-sm border border-outline bg-surface-low p-gutter-lg shadow-dune-lg md:p-12">
         <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col gap-gutter-md lg:col-span-5">
             <span className="font-label text-label-sm text-secondary">{contact.eyebrow}</span>
-            <h2 className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md">
-              {contact.title}
-            </h2>
+            <DecodedHeading
+              text={contact.title}
+              className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md"
+            />
+            <Contour />
             {contact.intro ? (
               <p className="text-pretty font-body text-body-lg text-on-surface">{contact.intro}</p>
             ) : null}
@@ -69,6 +75,6 @@ export function Contact({
           </div>
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

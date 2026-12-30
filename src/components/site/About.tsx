@@ -1,3 +1,7 @@
+import { Contour } from "./Contour";
+import { DecodedHeading } from "./DecodedHeading";
+import { RevealSection } from "./RevealSection";
+import { revealItem } from "./reveal";
 import { SkillTabs } from "./SkillTabs";
 import type { Content } from "@/content";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
@@ -14,11 +18,11 @@ export function About({
   ui: Dictionary["about"];
 }) {
   return (
-    <section id="acerca" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
-      <div className="relative rounded-sm border border-outline bg-surface-low p-gutter-lg shadow-dune-lg md:p-12">
+    <RevealSection id="acerca" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
+      <div {...revealItem()} className="relative rounded-sm border border-outline bg-surface-low p-gutter-lg shadow-dune-lg md:p-12">
         <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
           <div className="relative flex justify-center lg:col-span-5">
-            <div className="w-full max-w-sm rounded-sm border border-outline bg-surface-card p-gutter-md shadow-dune transition-transform duration-300 hover:-translate-y-1">
+            <div {...revealItem()} className="w-full max-w-sm rounded-sm border border-outline bg-surface-card p-gutter-md shadow-dune transition-transform duration-300 hover:-translate-y-1">
               <div className="relative flex h-72 w-full items-center justify-center overflow-hidden rounded-sm border border-outline bg-surface md:h-96">
                 <svg className="h-full w-full" viewBox="0 0 320 380" fill="none" role="img" aria-label={ui.diagramLabel}>
                   <path d="M0 95 H320 M0 190 H320 M0 285 H320 M80 0 V380 M160 0 V380 M240 0 V380" stroke="#2B2017" strokeWidth="1" />
@@ -51,24 +55,30 @@ export function About({
           </div>
 
           <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pl-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs" {...revealItem()}>
               <span className="font-label text-label-sm text-secondary">{about.eyebrow}</span>
-              <h2 className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md">
-                {about.title}
-              </h2>
+              <DecodedHeading
+                text={about.title}
+                className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md"
+              />
+              <Contour />
             </div>
             {about.intro ? (
-              <p className="text-pretty font-body text-body-lg text-on-surface">{about.intro}</p>
+              <p {...revealItem()} className="text-pretty font-body text-body-lg text-on-surface">
+                {about.intro}
+              </p>
             ) : null}
             {about.summary ? (
-              <p className="text-pretty font-body text-body-md text-on-surface-variant">
+              <p {...revealItem()} className="text-pretty font-body text-body-md text-on-surface-variant">
                 {about.summary}
               </p>
             ) : null}
-            <SkillTabs skills={about.skills} pickLabel={ui.pickModule} groupLabel={ui.skillsAria} />
+            <div {...revealItem()}>
+              <SkillTabs skills={about.skills} pickLabel={ui.pickModule} groupLabel={ui.skillsAria} />
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

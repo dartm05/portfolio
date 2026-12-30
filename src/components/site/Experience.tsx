@@ -1,4 +1,7 @@
 import { Box, Cpu, Network } from "lucide-react";
+import { ExperienceConduit } from "./ExperienceConduit";
+import { RevealSection } from "./RevealSection";
+import { revealItem } from "./reveal";
 import { SectionHeading } from "./SectionHeading";
 import type { Content } from "@/content";
 
@@ -10,19 +13,11 @@ const TONES = [
 
 export function Experience({ experience }: { experience: Content["experience"] }) {
   return (
-    <section id="experiencia" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
+    <RevealSection id="experiencia" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
       <SectionHeading eyebrow={experience.eyebrow} title={experience.title} center />
 
       <div className="relative mx-auto max-w-4xl">
-        <svg
-          className="pointer-events-none absolute bottom-0 left-1/2 top-0 hidden h-full w-24 -translate-x-1/2 md:block"
-          viewBox="0 0 100 600"
-          preserveAspectRatio="none"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M50 0 C25 120, 75 220, 50 320 C25 420, 75 510, 50 600" stroke="#EA862B" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 6" />
-        </svg>
+        <ExperienceConduit />
 
         <ol className="relative z-10 flex flex-col gap-gutter-xl border-l-2 border-primary pl-gutter-md md:border-l-0 md:pl-0">
           {experience.items.map((item, i) => {
@@ -30,7 +25,11 @@ export function Experience({ experience }: { experience: Content["experience"] }
             const Icon = tone.icon;
             const left = i % 2 === 0;
             return (
-              <li key={`${item.company}-${item.period}`} className="grid grid-cols-1 items-center gap-gutter-md md:grid-cols-12">
+              <li
+                key={`${item.company}-${item.period}`}
+                {...revealItem()}
+                className="grid grid-cols-1 items-center gap-gutter-md md:grid-cols-12"
+              >
                 {!left ? <div className="hidden md:col-span-5 md:block" /> : null}
                 {!left ? (
                   <div className="hidden justify-center md:col-span-2 md:flex">
@@ -58,7 +57,7 @@ export function Experience({ experience }: { experience: Content["experience"] }
           })}
         </ol>
       </div>
-    </section>
+    </RevealSection>
   );
 }
 

@@ -3,7 +3,10 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
+import { Contour } from "./Contour";
+import { DecodedHeading } from "./DecodedHeading";
 import { ProjectArt } from "./ProjectArt";
+import { revealItem } from "./reveal";
 import type { Content } from "@/content";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -32,12 +35,17 @@ export function ProjectGallery({
 
   return (
     <>
-      <div className="mb-gutter-xl flex flex-col justify-between gap-gutter-lg md:flex-row md:items-center">
+      <div
+        {...revealItem()}
+        className="mb-gutter-xl flex flex-col justify-between gap-gutter-lg md:flex-row md:items-center"
+      >
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-sm text-secondary">{projects.eyebrow}</span>
-          <h2 className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md">
-            {projects.title}
-          </h2>
+          <DecodedHeading
+            text={projects.title}
+            className="font-display text-display-md-mobile font-bold leading-tight text-primary md:text-display-md"
+          />
+          <Contour />
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label={ui.filterAria}>
           {filters.map((f) => (
@@ -62,6 +70,7 @@ export function ProjectGallery({
         {projects.items.map((item, i) => (
           <article
             key={item.id}
+            {...revealItem()}
             hidden={filter !== "all" && item.category !== filter}
             className={`relative flex w-[84vw] max-w-[360px] shrink-0 snap-center flex-col justify-between gap-gutter-md rounded-sm border border-outline bg-surface-card p-gutter-md shadow-dune-sm transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-primary md:w-auto md:max-w-none md:p-gutter-lg md:shadow-dune ${
               i % 2 === 1 ? "md:mt-10" : ""

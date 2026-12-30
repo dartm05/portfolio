@@ -18,11 +18,11 @@ type Props = {
 };
 
 export function Header({ name, lang, locales, labels }: Props) {
-  const { pulseCount, pulseMode, togglePulseMode } = useDune();
+  const { pulseMode, togglePulseMode } = useDune();
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline bg-surface/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 md:px-gutter-lg md:py-gutter-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 md:px-gutter-lg md:py-gutter-md">
         <a
           href="#inicio"
           className="group inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
@@ -46,7 +46,7 @@ export function Header({ name, lang, locales, labels }: Props) {
           className="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg"
           aria-label={labels.nav}
         >
-          <div className="hidden items-center gap-gutter-lg md:flex">
+          <div className="hidden items-center gap-gutter-md md:flex">
             {labels.links.map((link) => (
               <a
                 key={link.href}
@@ -94,9 +94,7 @@ export function Header({ name, lang, locales, labels }: Props) {
             }`}
           >
             <Radio size={16} aria-hidden="true" />
-            <span>
-              {pulseMode ? labels.pulseActive : labels.pulseActivate} ({pulseCount})
-            </span>
+            <span>{pulseMode ? labels.pulseActive : labels.pulseActivate}</span>
           </button>
         </nav>
       </div>

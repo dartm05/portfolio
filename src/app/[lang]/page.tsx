@@ -2,6 +2,7 @@ import { getContent, getSite } from "@/content";
 import { AmbientCanvas } from "@/components/dune/AmbientCanvas";
 import { DuneProvider, ShakeRoot } from "@/components/dune/DuneProvider";
 import { ParallaxDunes } from "@/components/dune/ParallaxDunes";
+import { ScrollEffects } from "@/components/dune/ScrollEffects";
 import { About } from "@/components/site/About";
 import { BottomNav } from "@/components/site/BottomNav";
 import { Contact } from "@/components/site/Contact";
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <DuneProvider>
+      <ScrollEffects />
       <ParallaxDunes />
       <AmbientCanvas />
       <ShakeRoot>

@@ -1,4 +1,6 @@
 import { Database, FileText, Box, Cpu, BrainCircuit, Terminal } from "lucide-react";
+import { RevealSection } from "./RevealSection";
+import { revealItem } from "./reveal";
 import { SectionHeading } from "./SectionHeading";
 import type { Content } from "@/content";
 
@@ -11,7 +13,7 @@ const TONES = [
 
 export function Stack({ stack }: { stack: Content["stack"] }) {
   return (
-    <section id="stack" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
+    <RevealSection id="stack" className="mx-auto max-w-6xl px-gutter-md py-section md:px-gutter-lg">
       <SectionHeading eyebrow={stack.eyebrow} title={stack.title} intro={stack.intro} />
       <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
         {stack.items.map((item, i) => {
@@ -20,6 +22,7 @@ export function Stack({ stack }: { stack: Content["stack"] }) {
           return (
             <article
               key={item.name}
+              {...revealItem()}
               className={`flex flex-col justify-between gap-gutter-md rounded-sm border border-outline bg-surface-card p-gutter-lg shadow-dune-sm transition-colors md:shadow-dune ${tone.hover}`}
             >
               <div>
@@ -45,6 +48,6 @@ export function Stack({ stack }: { stack: Content["stack"] }) {
           );
         })}
       </div>
-    </section>
+    </RevealSection>
   );
 }

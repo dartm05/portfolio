@@ -104,7 +104,9 @@ Reglas:
 
 - `src/app/[lang]/page.tsx` arma la página; cada sección es un componente en `src/components/site/`.
 - `src/components/dune/` contiene lo interactivo: `DuneProvider` (estado compartido: viento, frecuencia, densidad, pulsos sísmicos), los canvas (fondo ambiental, portada, laboratorio) y el parallax. Los canvas leen el estado desde un `ref` mutable para no re-renderizar en cada frame; no lo cambies a `useState`.
-- Elementos `position: fixed` van **fuera** de `ShakeRoot` (el temblor usa `transform`, que rompería el `fixed`).
+- `dune/sandworm.ts` es el motor de los Shai-Hulud (canvas puro, sin React); `AmbientCanvas` los instancia. Nunca modifiques `sim.current` desde un componente: usa sus métodos (`kick`, `decay`) o el `DuneProvider`.
+- Animación al hacer scroll: `RevealSection` + `revealItem()` (cada elemento aparece al entrar en pantalla; los que entran juntos se escalonan), `DecodedHeading` (títulos que se "decodifican"), `Contour` (curvas que se trazan), `ExperienceConduit` y `ScrollEffects` (ciclo atardecer → noche → amanecer, barra de progreso y tormenta de arena según la velocidad del scroll). El contenido siempre está en el HTML; el CSS que lo oculta solo actúa con JavaScript activo y sin `prefers-reduced-motion`. Mantén ese cuidado en cualquier efecto nuevo.
+- Elementos `position: fixed` van **fuera** de `ShakeRoot` (el temblor usa `transform`, que rompería el `fixed`). `ShakeRoot` lleva `z-20` a propósito: sin él, el contenido queda debajo del canvas mientras dura el temblor.
 - Los íconos son de `lucide-react`. Los colores/tipografías son utilidades de Tailwind definidas en `globals.css` (`bg-surface-card`, `text-primary`, `font-label`, `shadow-dune`, etc.).
 - Los textos fijos de la interfaz (botones, etiquetas, aria) están en `src/app/[lang]/dictionaries/*.json`; los datos de la hoja de vida, en `src/content/`.
 
