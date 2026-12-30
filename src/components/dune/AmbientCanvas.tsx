@@ -12,7 +12,7 @@ const SPICE_COLORS = [
 
 /** Fixed full-screen layer: drifting spice dust (a sandstorm when you scroll fast) + two Shai-Hulud. */
 export function AmbientCanvas() {
-  const { sim } = useDune();
+  const { sim, motionOff } = useDune();
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -128,7 +128,7 @@ export function AmbientCanvas() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
     };
-  }, [sim]);
+  }, [sim, motionOff]);
 
   return (
     <canvas

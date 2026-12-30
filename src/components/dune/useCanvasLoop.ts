@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 import type { MutableRefObject } from "react";
-import type { SimState } from "./DuneProvider";
+import { useDune, type SimState } from "./DuneProvider";
 
 /**
  * Sizes a canvas to its box (retina aware) and calls `draw` every frame
@@ -21,6 +21,7 @@ export function useCanvasLoop(
   sim: MutableRefObject<SimState>,
   draw: DrawFn,
 ) {
+  const { motionOff } = useDune();
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -57,5 +58,5 @@ export function useCanvasLoop(
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [canvasRef, sim, draw]);
+  }, [canvasRef, sim, draw, motionOff]);
 }

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useDune } from "@/components/dune/DuneProvider";
 
 /** The dashed spice conduit of the timeline; a bright vein fills in as you scroll through the section. */
 export function ExperienceConduit() {
+  const { motionOff } = useDune();
   const svg = useRef<SVGSVGElement>(null);
   const vein = useRef<SVGPathElement>(null);
   const glow = useRef<SVGPathElement>(null);
@@ -25,7 +27,8 @@ export function ExperienceConduit() {
     const update = () => {
       frame = 0;
       const rect = host.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rect.top) / rect.height));
+      const off = document.documentElement.dataset.motion === "off";
+      const p = off ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rect.top) / rect.height));
       path.style.strokeDashoffset = String(1 - p);
       halo.style.strokeDashoffset = String(1 - p);
     };
@@ -40,7 +43,7 @@ export function ExperienceConduit() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [motionOff]);
 
   const d = "M50 0 C25 120, 75 220, 50 320 C25 420, 75 510, 50 600";
   return (

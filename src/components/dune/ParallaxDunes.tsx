@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useDune } from "./DuneProvider";
 
 /** Decorative fixed background: sun, twin moons and layered horizon that drift on scroll. */
 export function ParallaxDunes() {
   const root = useRef<HTMLDivElement>(null);
+
+  const { motionOff } = useDune();
 
   useEffect(() => {
     const el = root.current;
@@ -15,20 +18,22 @@ export function ParallaxDunes() {
     let frame = 0;
     const update = () => {
       frame = 0;
+      const off = document.documentElement.dataset.motion === "off";
       for (const item of items) {
         const speed = Number(item.dataset.parallaxSpeed);
-        item.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0)`;
+        item.style.transform = `translate3d(0, ${off ? 0 : window.scrollY * speed}px, 0)`;
       }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [motionOff]);
 
   return (
     <div

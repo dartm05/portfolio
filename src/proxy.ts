@@ -4,6 +4,8 @@ const locales = ["en", "es"];
 const defaultLocale = "en";
 
 function getLocale(request: NextRequest) {
+  const saved = request.cookies.get("NEXT_LOCALE")?.value;
+  if (saved && locales.includes(saved)) return saved;
   const header = request.headers.get("accept-language") ?? "";
   const preferred = header
     .split(",")

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Radio } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { Pause, Play, Radio } from "lucide-react";
 import { useDune } from "@/components/dune/DuneProvider";
 
 type Props = {
@@ -13,18 +15,64 @@ type Props = {
     languageLabel: string;
     pulseActivate: string;
     pulseActive: string;
+    motionPause: string;
+    motionResume: string;
     links: { href: string; label: string }[];
   };
 };
 
+/** Remembers the chosen language so `proxy.ts` can honour it on the next visit. */
+function rememberLanguage(next: string) {
+  document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=31536000; samesite=lax`;
+}
+
 export function Header({ name, lang, locales, labels }: Props) {
-  const { pulseMode, togglePulseMode } = useDune();
+  const { pulseMode, togglePulseMode, motionOff, toggleMotion, sim } = useDune();
+  const router = useRouter();
+  const arrived = useRef<(() => void) | null>(null);
+  const taps = useRef<number[]>([]);
+
+  // The new language has rendered: let the view transition finish.
+  useEffect(() => {
+    arrived.current?.();
+    arrived.current = null;
+  }, [lang]);
+
+  const switchLanguage = (event: React.MouseEvent<HTMLAnchorElement>, next: string) => {
+    if (next === lang || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    rememberLanguage(next);
+    const go = () => router.push(`/${next}${window.location.hash}`, { scroll: false });
+    if (!document.startViewTransition || sim.current.reduced) {
+      go();
+      return;
+    }
+    document.startViewTransition(
+      () =>
+        new Promise<void>((resolve) => {
+          arrived.current = resolve;
+          go();
+          window.setTimeout(resolve, 1500);
+        }),
+    );
+  };
+
+  // Five quick taps on the logo wake the sandworm (the keyboard-less way to find the egg).
+  const onLogoTap = () => {
+    const now = performance.now();
+    taps.current = [...taps.current.filter((t) => now - t < 2000), now];
+    if (taps.current.length >= 5) {
+      taps.current = [];
+      window.dispatchEvent(new Event("dune:awaken"));
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline bg-surface/95">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 md:px-gutter-lg md:py-gutter-md">
         <a
           href="#inicio"
+          onClick={onLogoTap}
           className="group inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
         >
           <svg
@@ -68,6 +116,7 @@ export function Header({ name, lang, locales, labels }: Props) {
                 key={l}
                 href={`/${l}`}
                 hrefLang={l}
+                onClick={(e) => switchLanguage(e, l)}
                 aria-current={l === lang ? "true" : undefined}
                 className={`rounded-sm border px-2 py-1 uppercase transition-colors ${
                   l === lang
@@ -79,6 +128,17 @@ export function Header({ name, lang, locales, labels }: Props) {
               </Link>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={motionOff}
+            aria-label={motionOff ? labels.motionResume : labels.motionPause}
+            title={motionOff ? labels.motionResume : labels.motionPause}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-outline text-on-surface-variant transition-colors hover:border-primary hover:text-primary md:h-9 md:w-9"
+          >
+            {motionOff ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+          </button>
 
           <button
             type="button"

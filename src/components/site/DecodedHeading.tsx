@@ -29,6 +29,7 @@ export function DecodedHeading({ text, className }: { text: string; className?: 
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
+        if (document.documentElement.dataset.motion === "off") return;
         timer = window.setTimeout(() => {
           const start = performance.now();
           const duration = Math.min(1100, 380 + text.length * 45);

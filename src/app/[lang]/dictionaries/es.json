@@ -58,5 +58,15 @@
     "submit": "Enviar transmisión",
     "sent": "Transmisión sellada para {name}. Se abrió tu app de correo para enviarla.",
     "unavailable": "Transmisión sellada para {name}. El envío directo desde el sitio estará disponible muy pronto."
+  },
+  "motion": {
+    "pause": "Pausar animaciones",
+    "resume": "Reanudar animaciones"
+  },
+  "easter": {
+    "message": "Shai-Hulud ha despertado. Bendito sea el Hacedor."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
   }
 }

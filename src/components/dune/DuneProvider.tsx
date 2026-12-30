@@ -41,6 +41,9 @@ type DuneContextValue = {
   pulseMode: boolean;
   togglePulseMode: (origin?: { x: number; y: number }) => void;
   triggerPulse: (x: number, y: number) => void;
+  /** Manual "calm mode": same effect as prefers-reduced-motion, chosen by the visitor and remembered. */
+  motionOff: boolean;
+  toggleMotion: () => void;
 };
 
 const DuneContext = createContext<DuneContextValue | null>(null);
@@ -77,16 +80,46 @@ export function DuneProvider({ children }: { children: ReactNode }) {
   const [params, setParamsState] = useState<DuneParams>(DEFAULT_PARAMS);
   const [pulseMode, setPulseMode] = useState(false);
   const [ripples, setRipples] = useState<Ripple[]>([]);
+  const [motionOff, setMotionOff] = useState(false);
+  const motionOffRef = useRef(false);
+
+  // Applies the visitor's motion choice everywhere: the canvases read `sim.reduced`,
+  // the CSS reads `html[data-motion="off"]`.
+  const applyMotion = useCallback((off: boolean) => {
+    motionOffRef.current = off;
+    const prefers = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sim.current.reduced = prefers || off;
+    if (off) document.documentElement.dataset.motion = "off";
+    else delete document.documentElement.dataset.motion;
+    setMotionOff(off);
+  }, []);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      sim.current.reduced = query.matches;
+      sim.current.reduced = query.matches || motionOffRef.current;
     };
     update();
     query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
+    let saved = false;
+    try {
+      saved = window.localStorage.getItem("motion") === "off";
+    } catch {}
+    // Next frame, so the saved choice is applied from a callback rather than inside the effect body.
+    const restore = saved ? requestAnimationFrame(() => applyMotion(true)) : 0;
+    return () => {
+      cancelAnimationFrame(restore);
+      query.removeEventListener("change", update);
+    };
+  }, [applyMotion]);
+
+  const toggleMotion = useCallback(() => {
+    const next = !motionOffRef.current;
+    applyMotion(next);
+    try {
+      window.localStorage.setItem("motion", next ? "off" : "on");
+    } catch {}
+  }, [applyMotion]);
 
   const setParams = useCallback((next: Partial<DuneParams>) => {
     setParamsState((prev) => {
@@ -147,8 +180,10 @@ export function DuneProvider({ children }: { children: ReactNode }) {
       pulseMode,
       togglePulseMode,
       triggerPulse,
+      motionOff,
+      toggleMotion,
     }),
-    [params, setParams, resetParams, pulseMode, togglePulseMode, triggerPulse],
+    [params, setParams, resetParams, pulseMode, togglePulseMode, triggerPulse, motionOff, toggleMotion],
   );
 
   return (

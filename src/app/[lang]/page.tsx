@@ -1,5 +1,7 @@
 import { getContent, getSite } from "@/content";
 import { AmbientCanvas } from "@/components/dune/AmbientCanvas";
+import { CursorTrail } from "@/components/dune/CursorTrail";
+import { EasterEgg } from "@/components/dune/EasterEgg";
 import { DuneProvider, ShakeRoot } from "@/components/dune/DuneProvider";
 import { ParallaxDunes } from "@/components/dune/ParallaxDunes";
 import { ScrollEffects } from "@/components/dune/ScrollEffects";
@@ -34,12 +36,35 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     { id: "contacto", label: ui.nav.contact },
   ];
 
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.name,
+    jobTitle: content.hero.role,
+    description: content.hero.intro,
+    address: site.location,
+    inLanguage: lang,
+    sameAs: [site.links.github, site.links.linkedin, site.links.website].filter(Boolean),
+  };
+
   return (
     <DuneProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
+      />
       <ScrollEffects />
       <ParallaxDunes />
       <AmbientCanvas />
+      <CursorTrail />
+      <EasterEgg message={ui.easter.message} />
       <ShakeRoot>
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-sm focus:bg-primary focus:px-gutter-md focus:py-gutter-sm focus:font-label focus:text-label-md focus:text-on-primary"
+        >
+          {ui.a11y.skip}
+        </a>
         <Header
           name={site.name}
           lang={lang}
@@ -49,10 +74,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             languageLabel: ui.language.label,
             pulseActivate: ui.pulse.activate,
             pulseActive: ui.pulse.active,
+            motionPause: ui.motion.pause,
+            motionResume: ui.motion.resume,
             links: headerLinks,
           }}
         />
-        <main className="relative z-20 flex-1 pb-16 md:pb-0">
+        <main id="contenido" tabIndex={-1} className="relative z-20 outline-none flex-1 pb-16 md:pb-0">
           <Hero
             name={site.name}
             hero={content.hero}

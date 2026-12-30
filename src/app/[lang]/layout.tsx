@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Shippori_Mincho, Sora, Spline_Sans_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import { lang as currentLang } from "next/root-params";
 import { getContent, getSite } from "@/content";
+import { siteUrl } from "../site-url";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 import "../globals.css";
 
@@ -28,9 +30,25 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const [dict, content] = await Promise.all([getDictionary(), getContent()]);
   const { name } = getSite();
+  const locale = await currentLang();
+  const title = `${name} — ${dict.meta.title}`;
   return {
-    title: `${name} — ${dict.meta.title}`,
+    metadataBase: new URL(siteUrl),
+    title,
     description: content.hero.intro,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries([...locales.map((l) => [l, `/${l}`]), ["x-default", "/en"]]),
+    },
+    openGraph: {
+      type: "website",
+      title,
+      description: content.hero.intro,
+      siteName: name,
+      locale: locale === "es" ? "es_ES" : "en_US",
+      url: `/${locale}`,
+    },
+    twitter: { card: "summary_large_image", title, description: content.hero.intro },
   };
 }
 

@@ -130,6 +130,11 @@ body {
   font-family: var(--font-body);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
 ::selection {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -170,6 +175,18 @@ body {
   }
 }
 
+/* Visitor-chosen calm mode (the header switch): same as prefers-reduced-motion. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="off"] .draw-dune-line {
+  stroke-dashoffset: 0;
+}
+
 /* Procedural reveal: only when scripting is on and motion is welcome, so content never gets stuck hidden. */
 @keyframes reveal-in {
   from {
@@ -192,14 +209,14 @@ body {
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal-item]:not([data-revealed]) {
+  html:not([data-motion="off"]) [data-reveal-item]:not([data-revealed]) {
     opacity: 0;
   }
   [data-reveal-item][data-revealed] {
     animation: reveal-in 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: var(--d, 0ms);
   }
-  .contour path {
+  html:not([data-motion="off"]) .contour path {
     stroke-dashoffset: 1;
   }
   [data-revealed] .contour path {

@@ -58,5 +58,15 @@
     "submit": "Send transmission",
     "sent": "Transmission sealed for {name}. Your mail app opened so you can send it.",
     "unavailable": "Transmission sealed for {name}. Sending straight from the site will be available very soon."
+  },
+  "motion": {
+    "pause": "Pause animations",
+    "resume": "Resume animations"
+  },
+  "easter": {
+    "message": "Shai-Hulud has awakened. Bless the Maker."
+  },
+  "a11y": {
+    "skip": "Skip to content"
   }
 }
