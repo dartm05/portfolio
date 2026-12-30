@@ -1,34 +1,24 @@
 {
-  "nav": {
-    "home": "Inicio",
-    "about": "Acerca de mí",
-    "projects": "Proyectos",
-    "experience": "Experiencia",
-    "lab": "Laboratorio",
-    "stack": "Stack",
-    "contact": "Contacto"
-  },
   "hero": {
-    "badge": "SISTEMAS · ED. 2026",
-    "headline": { "before": "Código entre ", "highlight": "dunas", "after": " y geometría." },
-    "intro": "Portafolio de Daniella Arteaga, ingeniera en Ciencias de la Computación. Sistemas distribuidos, IA y código generativo.",
+    "badge": "SISTEMAS · DESIERTO · ED. 2026",
+    "role": "Ingeniera en Ciencias de la Computación & Sistemas Generativos.",
+    "intro": "Diseño arquitecturas distribuidas, algoritmos de visión por computadora y gráficos en tiempo real con la disciplina geométrica del desierto y la precisión de la tinta japonesa.",
     "marquee": [
-      "SISTEMAS DISTRIBUIDOS",
-      "RUST & PYTHON",
-      "INTELIGENCIA ARTIFICIAL",
-      "CÓDIGO CREATIVO",
-      "GEOMETRÍA PROCEDURAL",
-      "WEBGL & WASM"
+      "Ciencias de la Computación",
+      "Algoritmos del Desierto",
+      "Código Generativo",
+      "Visión & Rust"
     ]
   },
   "about": {
     "eyebrow": "01 · PERFIL TÉCNICO",
     "title": "Acerca de mí",
-    "summary": "Diseño arquitecturas resilientes, algoritmos de aprendizaje profundo y simulaciones en tiempo real donde la precisión matemática cobra forma visual.",
+    "intro": "Soy Daniella Arteaga, ingeniera en Ciencias de la Computación enfocada en sistemas distribuidos, inteligencia artificial aplicada y gráficos procedurales.",
+    "summary": "Como quien cartografía dunas en movimiento, diseño software resiliente que responde en milisegundos, combinando rigor algorítmico en Rust y Python con interfaces inmersivas de alto impacto visual.",
     "skills": [
       {
         "id": "sistemas",
-        "label": "Sistemas",
+        "label": "Sistemas & Backend",
         "description": "APIs de alto rendimiento en Rust y Go, arquitecturas distribuidas tolerantes a fallos, indexación en PostgreSQL y telemetría en tiempo real."
       },
       {
@@ -44,12 +34,21 @@
     ]
   },
   "projects": {
-    "eyebrow": "02 · REPOSITORIO",
+    "eyebrow": "02 · REPOSITORIO DE SISTEMAS",
     "title": "Proyectos",
     "filters": [
-      { "id": "creativo", "label": "Creativo" },
-      { "id": "ia", "label": "IA" },
-      { "id": "sistemas", "label": "Sistemas" }
+      {
+        "id": "sistemas",
+        "label": "Sistemas"
+      },
+      {
+        "id": "ia",
+        "label": "IA & Datos"
+      },
+      {
+        "id": "creativo",
+        "label": "Código Creativo"
+      }
     ],
     "items": [
       {
@@ -57,9 +56,13 @@
         "category": "creativo",
         "label": "CÓDIGO CREATIVO",
         "title": "Erosión Procedural Engine",
-        "summary": "Simulador físico de dunas en WebGL2 y WebAssembly a 60 FPS.",
+        "summary": "Motor gráfico en WebGL y GLSL que simula erosión eólica y dunas fractales a 60 FPS.",
         "details": "Motor en WebGL2 y C++ compilado a WebAssembly que simula erosión eólica, dunas fractales y campos vectoriales de partículas a 60 FPS.",
-        "stack": ["WebGL2", "GLSL", "C++ / WASM"],
+        "stack": [
+          "WebGL2",
+          "GLSL",
+          "C++ / WASM"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -72,7 +75,11 @@
         "title": "SeismicNet Classifier",
         "summary": "Red neuronal en PyTorch para detección de anomalías sísmicas.",
         "details": "Arquitectura de deep learning en PyTorch con atención temporal para detectar anomalías sísmicas y clasificar espectros minerales.",
-        "stack": ["Python", "PyTorch", "FastAPI"],
+        "stack": [
+          "Python",
+          "PyTorch",
+          "FastAPI"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -85,7 +92,11 @@
         "title": "BasaltDB Search",
         "summary": "Motor de búsqueda distribuido en Rust con índices invertidos.",
         "details": "Motor de búsqueda distribuido escrito en Rust con índices invertidos compactos y replicación tolerante a particiones sobre PostgreSQL.",
-        "stack": ["Rust", "Tokio", "PostgreSQL"],
+        "stack": [
+          "Rust",
+          "Tokio",
+          "PostgreSQL"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -98,7 +109,11 @@
         "title": "Sintetizador Eólico",
         "summary": "Audio generativo en WebAssembly y AudioWorklet.",
         "details": "Sintetizador modular en el navegador basado en AudioWorklet y WebAssembly que convierte pulsos sísmicos en texturas sonoras generativas.",
-        "stack": ["TypeScript", "WebAudio", "WASM"],
+        "stack": [
+          "TypeScript",
+          "WebAudio",
+          "WASM"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -114,35 +129,77 @@
         "period": "2024 — PRESENTE",
         "company": "Laboratorio Semilla AI",
         "role": "Ingeniera de Software Senior & ML",
-        "summary": "Pipelines de visión por computadora, inferencia en tiempo real y microservicios en Python y Rust."
+        "summary": "Desarrollo de pipelines de visión por computadora, inferencia en tiempo real y microservicios escalables en Python y Rust."
       },
       {
         "period": "2022 — 2024",
         "company": "Nube Austral Tech",
         "role": "Ingeniera Full-Stack & Sistemas",
-        "summary": "Plataformas web de alta disponibilidad, motores de búsqueda y visualizaciones WebGL."
+        "summary": "Arquitectura de plataformas web de alta disponibilidad, motores de búsqueda y visualizaciones interactivas con WebGL."
       },
       {
         "period": "2020 — 2022",
         "company": "Centro de Cómputo Visual",
         "role": "Investigadora en Gráficos & Algoritmos",
-        "summary": "Simulación procedural de terrenos, shaders GLSL y optimización de mallas 3D."
+        "summary": "Investigación en simulación procedural de terrenos, shaders GLSL y optimización de mallas 3D en tiempo real."
       }
     ]
   },
+  "lab": {
+    "eyebrow": "03B · CÓDIGO GENERATIVO EN VIVO",
+    "title": "Laboratorio",
+    "intro": "Ajusta los parámetros físicos en tiempo real. Cada cambio recalcula la simulación del lienzo y altera el viento y las dunas de fondo."
+  },
   "stack": {
-    "eyebrow": "03C · INFRAESTRUCTURA",
+    "eyebrow": "03C · INFRAESTRUCTURA & PUBLICACIONES",
     "title": "Stack & Investigación",
+    "intro": "Herramientas de bajo nivel, aprendizaje profundo y notas técnicas aplicadas a sistemas de alta concurrencia.",
     "items": [
-      { "category": "SISTEMAS", "name": "Rust & Tokio", "highlight": "140k req/s · P99 < 2ms" },
-      { "category": "IA · ML", "name": "PyTorch", "highlight": "Paper 2025 · F1 0.964" },
-      { "category": "GRÁFICOS", "name": "WebGL2 & GLSL", "highlight": "60 FPS · 100k nodos" },
-      { "category": "NATIVO", "name": "C++ & WASM", "highlight": "Binario < 180 KB" }
+      {
+        "category": "SISTEMAS · CONCURRENCIA",
+        "name": "Rust & Tokio",
+        "description": "Motores de indexación sin recolección de basura, servidores gRPC y estructuras lock-free de baja latencia.",
+        "highlight": "Benchmark: 140k req/s · P99 < 2.1ms"
+      },
+      {
+        "category": "IA · SERIES TEMPORALES",
+        "name": "Python & PyTorch",
+        "description": "Transformers ligeros para detección de anomalías sísmicas, cuantización INT8 y despliegue en ONNX Runtime.",
+        "highlight": "Paper 2025 · F1-Score 0.964"
+      },
+      {
+        "category": "GRÁFICOS · SHADERS",
+        "name": "WebGL2 & GLSL",
+        "description": "Simulación procedural de erosión eólica, raymarching de dunas y sistemas de partículas por GPU en el navegador.",
+        "highlight": "60 FPS estables · 100k partículas"
+      },
+      {
+        "category": "CÓMPUTO NATIVO",
+        "name": "C++ & WebAssembly",
+        "description": "Compilación de DSP de audio y simuladores físicos deterministas para ejecución segura en web y edge.",
+        "highlight": "Binario < 180 KB · SIMD activado"
+      },
+      {
+        "category": "DATOS · CONSENSO",
+        "name": "PostgreSQL & Raft",
+        "description": "Particionamiento geoespacial, índices GiST/GIN y replicación tolerante a fallos en clústeres distribuidos.",
+        "highlight": "Open Source · +420 estrellas"
+      },
+      {
+        "category": "INVESTIGACIÓN ABIERTA",
+        "name": "Notas de Arquitectura",
+        "description": "Artículos técnicos sobre ruido de Perlin anisotrópico, grafos de dependencias y visualización científica.",
+        "highlight": "6 publicaciones técnicas · MIT"
+      }
     ]
   },
   "contact": {
     "eyebrow": "04 · CANAL DIRECTO",
     "title": "Contacto",
-    "intro": ""
+    "intro": "¿Construimos un sistema fuera de lo común? Escribe tu nombre y observa cómo se sella tu transmisión en tiempo real."
+  },
+  "footer": {
+    "title": "Códice del Desierto",
+    "note": "Ciencias de la Computación · Código & Geometría · 2026"
   }
 }

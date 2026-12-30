@@ -1,13 +1,71 @@
 {
   "meta": {
-    "title": "Portafolio",
-    "description": "Portafolio — próximamente."
-  },
-  "home": {
-    "title": "Portafolio",
-    "subtitle": "Próximamente."
+    "title": "Portafolio"
   },
   "language": {
     "label": "Idioma"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "mobileLabel": "Navegación móvil",
+    "home": "Inicio",
+    "about": "Acerca de mí",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "lab": "Laboratorio",
+    "stack": "Stack",
+    "contact": "Contacto",
+    "mobileLab": "Lab"
+  },
+  "pulse": {
+    "activate": "Activar Pulso",
+    "active": "Pulso activo"
+  },
+  "hero": {
+    "explore": "Explorar sistemas",
+    "seismic": "Onda Sísmica",
+    "figureTitle": "Horizonte Dinámico",
+    "figureTag": "GLSL & SVG",
+    "canvasLabel": "Simulación procedural en tiempo real de dunas en movimiento bajo dos lunas",
+    "projectsTag": "02 · {count} sistemas"
+  },
+  "about": {
+    "coreLabel": "Núcleo · 01",
+    "pickModule": "Selecciona un módulo técnico:",
+    "skillsAria": "Áreas técnicas",
+    "diagramLabel": "Diagrama geométrico generativo del perfil"
+  },
+  "projects": {
+    "all": "Todos",
+    "filterAria": "Filtrar proyectos",
+    "dossier": "EXPEDIENTE",
+    "viewDetails": "Ver arquitectura",
+    "close": "Cerrar",
+    "closeDialog": "Cerrar diálogo",
+    "stackLabel": "Stack",
+    "visitSite": "Visitar sitio",
+    "viewRepo": "Ver repositorio"
+  },
+  "lab": {
+    "wind": "Velocidad del viento",
+    "freq": "Frecuencia de duna",
+    "density": "Densidad de partículas",
+    "reset": "Reiniciar",
+    "attract": "Atraer leviatanes",
+    "telemetry": "Viento: {wind}x · Onda: {freq}x · Nodos: {density}",
+    "canvasLabel": "Simulador interactivo de ondas y partículas del desierto"
+  },
+  "contact": {
+    "signatureLabel": "Emisor autorizado:",
+    "signaturePlaceholder": "Tu firma aquí...",
+    "nameLabel": "Tu nombre",
+    "namePlaceholder": "Ej. Sofía Mendoza",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "hola@estudio.dev",
+    "messageLabel": "Mensaje de transmisión",
+    "messagePlaceholder": "Cuéntame sobre el sistema o proyecto que quieres construir...",
+    "submit": "Enviar transmisión",
+    "sent": "Transmisión sellada para {name}. Se abrió tu app de correo para enviarla.",
+    "unavailable": "Transmisión sellada para {name}. El envío directo desde el sitio estará disponible muy pronto."
   }
 }

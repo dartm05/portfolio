@@ -1,9 +1,13 @@
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
+import type en from "./dictionaries/en.json";
+
+// `en.json` defines the shape; `es.json` must match it (checked by `npm run typecheck`).
+export type Dictionary = typeof en;
 
 const dictionaries = {
-  en: () => import("./dictionaries/en.json").then((m) => m.default),
-  es: () => import("./dictionaries/es.json").then((m) => m.default),
+  en: () => import("./dictionaries/en.json").then((m): Dictionary => m.default),
+  es: () => import("./dictionaries/es.json").then((m): Dictionary => m.default),
 };
 
 export type Locale = keyof typeof dictionaries;

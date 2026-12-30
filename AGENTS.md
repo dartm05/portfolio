@@ -54,7 +54,7 @@ public/
 El diseño se hizo en Google Stitch (proyecto "Botanical Interactive Portfolio"). **Se usa únicamente la versión Arrakis / dunas**
 (escritorio y móvil). La versión de flores ("Herbario Vivo"), la "Edición Cinética" y su design system **están descartadas: no las uses.**
 
-- Referencia de escritorio: `design/arrakis-desktop.html` (HTML con Tailwind por CDN; úsalo como guía visual, **no lo copies tal cual**: hay que reescribirlo como componentes de React).
+- Referencia de escritorio: `design/arrakis-desktop.html` (HTML con Tailwind por CDN). El sitio ya está implementado a partir de él; úsalo solo como guía visual.
 - Secciones, en orden: `inicio`, `acerca`, `proyectos`, `experiencia`, `laboratorio`, `stack`, `contacto`.
 - En móvil: barra de navegación inferior fija, proyectos en carrusel horizontal con snap, escala tipográfica más pequeña.
 - Interactividad del diseño: dunas procedurales en canvas, "gusanos" y partículas de fondo, ondas sísmicas al hacer clic ("Pulso" / "Onda Sísmica"), laboratorio con sliders (viento, frecuencia, partículas), chips de habilidades, filtro de proyectos y modal de detalle.
@@ -100,10 +100,19 @@ Reglas:
 6. Traduce con naturalidad, respetando la voz del diseño: directa, técnica y cálida. Los términos técnicos (Rust, WebGL, PyTorch) no se traducen.
 7. Imágenes de proyectos: archivos en `public/projects/` y la ruta en el campo `image` (p. ej. `"/projects/mi-proyecto.webp"`). PDFs de la hoja de vida: `public/cv/cv-es.pdf` y `public/cv/cv-en.pdf`.
 
+## Código del sitio
+
+- `src/app/[lang]/page.tsx` arma la página; cada sección es un componente en `src/components/site/`.
+- `src/components/dune/` contiene lo interactivo: `DuneProvider` (estado compartido: viento, frecuencia, densidad, pulsos sísmicos), los canvas (fondo ambiental, portada, laboratorio) y el parallax. Los canvas leen el estado desde un `ref` mutable para no re-renderizar en cada frame; no lo cambies a `useState`.
+- Elementos `position: fixed` van **fuera** de `ShakeRoot` (el temblor usa `transform`, que rompería el `fixed`).
+- Los íconos son de `lucide-react`. Los colores/tipografías son utilidades de Tailwind definidas en `globals.css` (`bg-surface-card`, `text-primary`, `font-label`, `shadow-dune`, etc.).
+- Los textos fijos de la interfaz (botones, etiquetas, aria) están en `src/app/[lang]/dictionaries/*.json`; los datos de la hoja de vida, en `src/content/`.
+
 ## Pendiente / aún no implementado
 
-- Construir las secciones y componentes a partir del diseño Arrakis (hoy `page.tsx` es solo un placeholder).
-- Formulario de contacto: el diseño lo incluye, pero su envío (servicio de correo, validación, anti-spam) se define después. No conectes ningún servicio sin preguntar.
+- Formulario de contacto: hoy abre el correo del usuario con `mailto:` hacia `site.json` → `email`; si ese campo está vacío solo muestra un aviso. El envío real (servicio de correo, validación, anti-spam) se define después. No conectes ningún servicio sin preguntar.
+- Botón de descarga de la hoja de vida (PDF): las rutas ya existen en `site.json` → `resume`, falta subir los archivos y mostrar el botón.
+- Imágenes reales de proyectos (hoy cada proyecto usa un dibujo generativo si `image` está vacío).
 - Dominio propio (hoy se usa el dominio `.vercel.app`).
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -8,7 +8,7 @@ Los componentes leen estos archivos; no se toca código para cambiar textos.
 | Archivo | Qué contiene |
 | --- | --- |
 | `site.json` | Datos que **no se traducen**: nombre, iniciales, correo, ubicación, links y rutas de los PDF de la hoja de vida. |
-| `es.json` | Textos del portafolio en **español**. |
+| `es.json` | Textos del portafolio en **español**. (Los textos de botones y etiquetas de la interfaz están aparte, en `src/app/[lang]/dictionaries/`; no son parte de la hoja de vida.) |
 | `en.json` | Los mismos textos en **inglés**. Debe tener la misma forma que `es.json`. |
 
 > Estado actual: todo es **texto de ejemplo ficticio** generado por el diseño. Hay que reemplazarlo por los datos reales.
@@ -21,17 +21,19 @@ Los componentes leen estos archivos; no se toca código para cambiar textos.
 | Correo, ciudad / país | `site.json` → `email`, `location` |
 | GitHub, LinkedIn, sitio web, otra red | `site.json` → `links.github`, `links.linkedin`, `links.website`, `links.other` (URL completa; vacío si no hay) |
 | PDF de la hoja de vida | Subir a `public/cv/cv-es.pdf` y `public/cv/cv-en.pdf` (las rutas ya están en `site.json` → `resume`) |
-| Titular / especialidad (frase grande de la portada) | `hero.headline` → `before` + `highlight` + `after`. Se lee junto: "antes **destacada** después". La palabra destacada sale en color. |
-| Presentación breve (1–2 frases bajo el titular) | `hero.intro` |
-| Etiqueta pequeña sobre el titular (p. ej. "SISTEMAS · ED. 2026") | `hero.badge` |
-| Palabras clave / especialidades (cinta que se desplaza) | `hero.marquee` (lista de textos cortos, en mayúsculas) |
-| Sobre mí / perfil | `about.summary` (un párrafo corto) |
+| Nombre (título grande de la portada) | `site.json` → `name`. La última palabra sale en color naranja. |
+| Profesión / especialidad (frase bajo el nombre) | `hero.role` |
+| Presentación breve (1–2 frases) | `hero.intro` |
+| Etiqueta pequeña sobre el nombre (p. ej. "SISTEMAS · ED. 2026") | `hero.badge` (vacío para ocultarla) |
+| Palabras clave / especialidades (cinta que se desplaza) | `hero.marquee` (lista de frases cortas; vacía para ocultar la cinta) |
+| Sobre mí / perfil | `about.intro` (primer párrafo, destacado) y `about.summary` (segundo párrafo) |
 | Áreas de habilidad (3 chips con descripción) | `about.skills[]` → `id`, `label`, `description` |
 | Proyectos | `projects.items[]` (ver abajo) |
 | Categorías para filtrar proyectos | `projects.filters[]` → `id` y `label`. Cada proyecto usa un `id` en su `category` |
 | Experiencia laboral / académica | `experience.items[]` → `period`, `company`, `role`, `summary` |
-| Tecnologías / herramientas / publicaciones destacadas | `stack.items[]` → `category`, `name`, `highlight` |
-| Mensaje de invitación a escribir | `contact.intro` (puede quedar vacío) |
+| Tecnologías / herramientas / publicaciones destacadas | `stack.items[]` → `category`, `name`, `description`, `highlight` (dato o logro verificable; vacío si no hay) |
+| Textos introductorios de sección | `lab.intro`, `stack.intro`, `contact.intro` (pueden quedar vacíos) |
+| Pie de página | `footer.title` y `footer.note` |
 
 ### Un proyecto (`projects.items[]`)
 
@@ -85,4 +87,4 @@ Marca cada punto cuando tenga información real (en ambos idiomas):
 - [ ] Proyectos (`projects`) + imágenes
 - [ ] Experiencia (`experience`)
 - [ ] Stack e investigación (`stack`)
-- [ ] Contacto (`contact`)
+- [ ] Laboratorio y contacto (`lab`, `contact`) y pie de página (`footer`)

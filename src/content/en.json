@@ -1,34 +1,24 @@
 {
-  "nav": {
-    "home": "Home",
-    "about": "About",
-    "projects": "Projects",
-    "experience": "Experience",
-    "lab": "Lab",
-    "stack": "Stack",
-    "contact": "Contact"
-  },
   "hero": {
-    "badge": "SYSTEMS · ED. 2026",
-    "headline": { "before": "Code between ", "highlight": "dunes", "after": " and geometry." },
-    "intro": "Portfolio of Daniella Arteaga, computer science engineer. Distributed systems, AI and generative code.",
+    "badge": "SYSTEMS · DESERT · ED. 2026",
+    "role": "Computer Science Engineer & Generative Systems.",
+    "intro": "I design distributed architectures, computer vision algorithms and real-time graphics with the geometric discipline of the desert and the precision of Japanese ink.",
     "marquee": [
-      "DISTRIBUTED SYSTEMS",
-      "RUST & PYTHON",
-      "ARTIFICIAL INTELLIGENCE",
-      "CREATIVE CODING",
-      "PROCEDURAL GEOMETRY",
-      "WEBGL & WASM"
+      "Computer Science",
+      "Desert Algorithms",
+      "Generative Code",
+      "Vision & Rust"
     ]
   },
   "about": {
     "eyebrow": "01 · TECHNICAL PROFILE",
     "title": "About me",
-    "summary": "I design resilient architectures, deep learning algorithms and real-time simulations where mathematical precision takes visual form.",
+    "intro": "I'm Daniella Arteaga, a computer science engineer focused on distributed systems, applied artificial intelligence and procedural graphics.",
+    "summary": "Like someone mapping shifting dunes, I design resilient software that responds in milliseconds, pairing algorithmic rigor in Rust and Python with immersive, visually striking interfaces.",
     "skills": [
       {
         "id": "sistemas",
-        "label": "Systems",
+        "label": "Systems & Backend",
         "description": "High-performance APIs in Rust and Go, fault-tolerant distributed architectures, PostgreSQL indexing and real-time telemetry."
       },
       {
@@ -44,12 +34,21 @@
     ]
   },
   "projects": {
-    "eyebrow": "02 · REPOSITORY",
+    "eyebrow": "02 · SYSTEMS REPOSITORY",
     "title": "Projects",
     "filters": [
-      { "id": "creativo", "label": "Creative" },
-      { "id": "ia", "label": "AI" },
-      { "id": "sistemas", "label": "Systems" }
+      {
+        "id": "sistemas",
+        "label": "Systems"
+      },
+      {
+        "id": "ia",
+        "label": "AI & Data"
+      },
+      {
+        "id": "creativo",
+        "label": "Creative Coding"
+      }
     ],
     "items": [
       {
@@ -57,9 +56,13 @@
         "category": "creativo",
         "label": "CREATIVE CODING",
         "title": "Procedural Erosion Engine",
-        "summary": "Physical dune simulator in WebGL2 and WebAssembly at 60 FPS.",
+        "summary": "Graphics engine in WebGL and GLSL simulating wind erosion and fractal dunes at 60 FPS.",
         "details": "Engine in WebGL2 and C++ compiled to WebAssembly that simulates wind erosion, fractal dunes and particle vector fields at 60 FPS.",
-        "stack": ["WebGL2", "GLSL", "C++ / WASM"],
+        "stack": [
+          "WebGL2",
+          "GLSL",
+          "C++ / WASM"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -72,7 +75,11 @@
         "title": "SeismicNet Classifier",
         "summary": "PyTorch neural network for seismic anomaly detection.",
         "details": "Deep learning architecture in PyTorch with temporal attention to detect seismic anomalies and classify mineral spectra.",
-        "stack": ["Python", "PyTorch", "FastAPI"],
+        "stack": [
+          "Python",
+          "PyTorch",
+          "FastAPI"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -85,7 +92,11 @@
         "title": "BasaltDB Search",
         "summary": "Distributed search engine in Rust with inverted indexes.",
         "details": "Distributed search engine written in Rust with compact inverted indexes and partition-tolerant replication on top of PostgreSQL.",
-        "stack": ["Rust", "Tokio", "PostgreSQL"],
+        "stack": [
+          "Rust",
+          "Tokio",
+          "PostgreSQL"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -98,7 +109,11 @@
         "title": "Wind Synthesizer",
         "summary": "Generative audio in WebAssembly and AudioWorklet.",
         "details": "In-browser modular synthesizer built on AudioWorklet and WebAssembly that turns seismic pulses into generative sound textures.",
-        "stack": ["TypeScript", "WebAudio", "WASM"],
+        "stack": [
+          "TypeScript",
+          "WebAudio",
+          "WASM"
+        ],
         "year": "",
         "url": "",
         "repo": "",
@@ -114,35 +129,77 @@
         "period": "2024 — PRESENT",
         "company": "Laboratorio Semilla AI",
         "role": "Senior Software & ML Engineer",
-        "summary": "Computer vision pipelines, real-time inference and microservices in Python and Rust."
+        "summary": "Building computer vision pipelines, real-time inference and scalable microservices in Python and Rust."
       },
       {
         "period": "2022 — 2024",
         "company": "Nube Austral Tech",
         "role": "Full-Stack & Systems Engineer",
-        "summary": "High-availability web platforms, search engines and WebGL visualizations."
+        "summary": "Architecture of high-availability web platforms, search engines and interactive WebGL visualizations."
       },
       {
         "period": "2020 — 2022",
         "company": "Centro de Cómputo Visual",
         "role": "Graphics & Algorithms Researcher",
-        "summary": "Procedural terrain simulation, GLSL shaders and 3D mesh optimization."
+        "summary": "Research on procedural terrain simulation, GLSL shaders and real-time 3D mesh optimization."
       }
     ]
   },
+  "lab": {
+    "eyebrow": "03B · LIVE GENERATIVE CODE",
+    "title": "Lab",
+    "intro": "Tune the physical parameters in real time. Every change recalculates the canvas simulation and alters the wind and the dunes in the background."
+  },
   "stack": {
-    "eyebrow": "03C · INFRASTRUCTURE",
+    "eyebrow": "03C · INFRASTRUCTURE & PUBLICATIONS",
     "title": "Stack & Research",
+    "intro": "Low-level tooling, deep learning and technical notes applied to high-concurrency systems.",
     "items": [
-      { "category": "SYSTEMS", "name": "Rust & Tokio", "highlight": "140k req/s · P99 < 2ms" },
-      { "category": "AI · ML", "name": "PyTorch", "highlight": "Paper 2025 · F1 0.964" },
-      { "category": "GRAPHICS", "name": "WebGL2 & GLSL", "highlight": "60 FPS · 100k nodes" },
-      { "category": "NATIVE", "name": "C++ & WASM", "highlight": "Binary < 180 KB" }
+      {
+        "category": "SYSTEMS · CONCURRENCY",
+        "name": "Rust & Tokio",
+        "description": "Garbage-collection-free indexing engines, gRPC servers and low-latency lock-free data structures.",
+        "highlight": "Benchmark: 140k req/s · P99 < 2.1ms"
+      },
+      {
+        "category": "AI · TIME SERIES",
+        "name": "Python & PyTorch",
+        "description": "Lightweight transformers for seismic anomaly detection, INT8 quantization and ONNX Runtime deployment.",
+        "highlight": "Paper 2025 · F1-Score 0.964"
+      },
+      {
+        "category": "GRAPHICS · SHADERS",
+        "name": "WebGL2 & GLSL",
+        "description": "Procedural wind-erosion simulation, dune raymarching and GPU particle systems in the browser.",
+        "highlight": "Steady 60 FPS · 100k particles"
+      },
+      {
+        "category": "NATIVE COMPUTE",
+        "name": "C++ & WebAssembly",
+        "description": "Compiled audio DSP and deterministic physics simulators for safe execution on the web and the edge.",
+        "highlight": "Binary < 180 KB · SIMD enabled"
+      },
+      {
+        "category": "DATA · CONSENSUS",
+        "name": "PostgreSQL & Raft",
+        "description": "Geospatial partitioning, GiST/GIN indexes and fault-tolerant replication in distributed clusters.",
+        "highlight": "Open Source · 420+ stars"
+      },
+      {
+        "category": "OPEN RESEARCH",
+        "name": "Architecture Notes",
+        "description": "Technical articles on anisotropic Perlin noise, dependency graphs and scientific visualization.",
+        "highlight": "6 technical publications · MIT"
+      }
     ]
   },
   "contact": {
     "eyebrow": "04 · DIRECT CHANNEL",
     "title": "Contact",
-    "intro": ""
+    "intro": "Shall we build something out of the ordinary? Type your name and watch your transmission get sealed in real time."
+  },
+  "footer": {
+    "title": "Desert Codex",
+    "note": "Computer Science · Code & Geometry · 2026"
   }
 }

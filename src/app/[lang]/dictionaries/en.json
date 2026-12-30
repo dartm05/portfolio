@@ -1,13 +1,71 @@
 {
   "meta": {
-    "title": "Portfolio",
-    "description": "Portfolio — coming soon."
-  },
-  "home": {
-    "title": "Portfolio",
-    "subtitle": "Coming soon."
+    "title": "Portfolio"
   },
   "language": {
     "label": "Language"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "mobileLabel": "Mobile navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "lab": "Lab",
+    "stack": "Stack",
+    "contact": "Contact",
+    "mobileLab": "Lab"
+  },
+  "pulse": {
+    "activate": "Activate Pulse",
+    "active": "Pulse active"
+  },
+  "hero": {
+    "explore": "Explore systems",
+    "seismic": "Seismic Wave",
+    "figureTitle": "Dynamic Horizon",
+    "figureTag": "GLSL & SVG",
+    "canvasLabel": "Real-time procedural simulation of moving dunes under two moons",
+    "projectsTag": "02 · {count} systems"
+  },
+  "about": {
+    "coreLabel": "Core · 01",
+    "pickModule": "Select a technical module:",
+    "skillsAria": "Technical areas",
+    "diagramLabel": "Generative geometric diagram of the profile"
+  },
+  "projects": {
+    "all": "All",
+    "filterAria": "Filter projects",
+    "dossier": "DOSSIER",
+    "viewDetails": "View architecture",
+    "close": "Close",
+    "closeDialog": "Close dialog",
+    "stackLabel": "Stack",
+    "visitSite": "Visit site",
+    "viewRepo": "View repository"
+  },
+  "lab": {
+    "wind": "Wind speed",
+    "freq": "Dune frequency",
+    "density": "Particle density",
+    "reset": "Reset",
+    "attract": "Attract leviathans",
+    "telemetry": "Wind: {wind}x · Wave: {freq}x · Nodes: {density}",
+    "canvasLabel": "Interactive simulator of desert waves and particles"
+  },
+  "contact": {
+    "signatureLabel": "Authorized sender:",
+    "signaturePlaceholder": "Your signature here...",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Sofia Mendoza",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "hello@studio.dev",
+    "messageLabel": "Transmission message",
+    "messagePlaceholder": "Tell me about the system or project you want to build...",
+    "submit": "Send transmission",
+    "sent": "Transmission sealed for {name}. Your mail app opened so you can send it.",
+    "unavailable": "Transmission sealed for {name}. Sending straight from the site will be available very soon."
   }
 }

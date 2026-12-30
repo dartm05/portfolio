@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Shippori_Mincho, Sora, Spline_Sans_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import { getContent, getSite } from "@/content";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const shippori = Shippori_Mincho({
+  variable: "--font-shippori",
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+});
+
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const splineMono = Spline_Sans_Mono({
+  variable: "--font-spline-mono",
   subsets: ["latin"],
 });
 
@@ -19,8 +26,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = await getDictionary();
-  return { title: dict.meta.title, description: dict.meta.description };
+  const [dict, content] = await Promise.all([getDictionary(), getContent()]);
+  const { name } = getSite();
+  return {
+    title: `${name} — ${dict.meta.title}`,
+    description: content.hero.intro,
+  };
 }
 
 export default async function RootLayout({
@@ -33,9 +44,11 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${shippori.variable} ${sora.variable} ${splineMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="relative flex min-h-full flex-col overflow-x-hidden bg-surface font-body text-on-surface">
+        {children}
+      </body>
     </html>
   );
 }
